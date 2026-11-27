@@ -444,15 +444,39 @@ const DEFAULT_ESSENCE_COPY = {
 };
 
 /**
- * Strategic Partners (Monochrome Infinite Marquee)
+ * Strategic Partners (Official Brand Logos Infinite Marquee)
  */
 const PARTNERS = [
-  { name: 'ZURICH', className: 'tracking-[0.22em] font-semibold text-base sm:text-lg' },
-  { name: 'SMG LIFE', className: 'tracking-[0.16em] font-bold text-base sm:text-lg' },
-  { name: 'ALLIANZ', className: 'tracking-[0.18em] font-semibold text-base sm:text-lg' },
-  { name: 'SANCOR SEGUROS', className: 'tracking-[0.14em] font-semibold text-sm sm:text-base' },
-  { name: 'FEDERACIÓN PATRONAL', className: 'tracking-[0.12em] font-medium text-sm sm:text-base' },
-  { name: 'SURA', className: 'tracking-[0.22em] font-bold text-base sm:text-lg' },
+  {
+    name: 'Zurich',
+    logo: getAssetPath('/images/partners/zurich.svg'),
+    heightClass: 'h-7 sm:h-8',
+  },
+  {
+    name: 'Swiss Medical / SMG Life',
+    logo: getAssetPath('/images/partners/smg-life.svg'),
+    heightClass: 'h-7 sm:h-8',
+  },
+  {
+    name: 'Allianz',
+    logo: getAssetPath('/images/partners/allianz.svg'),
+    heightClass: 'h-6 sm:h-7',
+  },
+  {
+    name: 'Grupo Sancor Seguros',
+    logo: getAssetPath('/images/partners/sancor-seguros.svg'),
+    heightClass: 'h-8 sm:h-9',
+  },
+  {
+    name: 'Federación Patronal Seguros',
+    logo: getAssetPath('/images/partners/federacion-patronal.png'),
+    heightClass: 'h-8 sm:h-9',
+  },
+  {
+    name: 'Seguros SURA',
+    logo: getAssetPath('/images/partners/sura.svg'),
+    heightClass: 'h-7 sm:h-8',
+  },
 ];
 
 /**
@@ -1015,14 +1039,19 @@ export default function App() {
               }}
             />
 
-            <div className="marquee-track items-center">
+            <div className="marquee-track items-center py-2">
               {[...PARTNERS, ...PARTNERS, ...PARTNERS, ...PARTNERS].map((partner, idx) => (
-                <div key={`${partner.name}-${idx}`} className="flex items-center px-8 sm:px-14">
-                  <span
-                    className={`font-display text-[#0F172A] opacity-50 hover:opacity-100 transition-opacity duration-300 select-none whitespace-nowrap ${partner.className}`}
-                  >
-                    {partner.name}
-                  </span>
+                <div
+                  key={`${partner.name}-${idx}`}
+                  className="flex items-center px-8 sm:px-14 shrink-0"
+                >
+                  <img
+                    src={partner.logo}
+                    alt={`Logo ${partner.name}`}
+                    title={partner.name}
+                    loading="lazy"
+                    className={`${partner.heightClass} w-auto max-w-[165px] object-contain mix-blend-multiply grayscale opacity-65 hover:grayscale-0 hover:opacity-100 transition-all duration-300 select-none`}
+                  />
                   <span
                     aria-hidden="true"
                     className="ml-16 sm:ml-24 text-[#0F172A]/15 font-mono-swiss text-xs select-none"
