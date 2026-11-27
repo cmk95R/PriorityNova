@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ig-inversion",
+    "platform": "instagram",
+    "handle": "@prioritynova",
+    "category": "Estrategia Patrimonial",
+    "title": "¿Cuál es la mejor inversión?",
+    "caption": "La que tiene sentido para tu objetivo. Antes de elegir un instrumento, analizamos cuatro variables clave: liquidez, riesgo, plazo y tu meta personal.",
+    "image": "/images/nova/post-inversion.jpg",
+    "url": "https://www.instagram.com/prioritynova/",
+    "dateLabel": "Instagram · Educación Financiera"
+  },
+  {
+    "id": "li-zurich",
+    "platform": "linkedin",
+    "handle": "Priority Nova Consultora",
+    "category": "Alianzas Estratégicas",
+    "title": "Encuentro y cierre junto a Zurich Seguros",
+    "caption": "Compartimos una jornada de reconocimiento y planificación estratégica junto a directivos de Zurich, reafirmando nuestro compromiso con el respaldo internacional para cada cliente.",
+    "image": "/images/nova/team-zurich.jpg",
+    "url": "https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all",
+    "dateLabel": "LinkedIn · Institucional"
+  },
+  {
+    "id": "ig-postergar",
+    "platform": "instagram",
+    "handle": "@prioritynova",
+    "category": "Planificación del Retiro",
+    "title": "Postergar también es una decisión",
+    "caption": "Planificar empieza por entender qué querés construir. En el ahorro a largo plazo, el tiempo es el mayor multiplicador del interés compuesto.",
+    "image": "/images/nova/post-postergar.jpg",
+    "url": "https://www.instagram.com/prioritynova/",
+    "dateLabel": "Instagram · Educación Financiera"
+  },
+  {
+    "id": "li-convencion",
+    "platform": "linkedin",
+    "handle": "Priority Nova Consultora",
+    "category": "Academia de Asesores",
+    "title": "Convención anual de Planificadores Financieros",
+    "caption": "Más de 40 profesionales reunidos en una jornada de capacitación técnica, intercambio de casos reales y visión de crecimiento bajo nuestra cultura Think Big.",
+    "image": "/images/nova/team-convention.jpg",
+    "url": "https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all",
+    "dateLabel": "LinkedIn · Equipo & Cultura"
+  },
+  {
+    "id": "ig-dinero",
+    "platform": "instagram",
+    "handle": "@prioritynova",
+    "category": "Arquitectura de Capital",
+    "title": "Las funciones del dinero",
+    "caption": "No todo el dinero debe cumplir la misma función: organizá tu patrimonio en tres capas claras — respaldo, objetivos a mediano plazo y crecimiento a largo plazo.",
+    "image": "/images/nova/post-dinero.jpg",
+    "url": "https://www.instagram.com/prioritynova/",
+    "dateLabel": "Instagram · Finanzas Personales"
+  },
+  {
+    "id": "ig-familia",
+    "platform": "instagram",
+    "handle": "@prioritynova",
+    "category": "Protección Familiar",
+    "title": "4 razones para proteger a tu familia",
+    "caption": "Un seguro de vida bien estructurado garantiza liquidez inmediata, continuidad económica del hogar y transmisión patrimonial libre de juicio sucesorio.",
+    "image": "/images/nova/post-familia.jpg",
+    "url": "https://www.instagram.com/prioritynova/",
+    "dateLabel": "Instagram · Protección"
+  },
+  {
+    "id": "li-capacitacion",
+    "platform": "linkedin",
+    "handle": "Priority Nova Consultora",
+    "category": "Formación Continua",
+    "title": "Mentoría semanal en nuestra sede de Diagonal Norte",
+    "caption": "Helena Davonis y el equipo de liderazgo coordinando talleres de venta consultiva y planificación patrimonial para asesores de CABA y todo el país.",
+    "image": "/images/nova/helena-whiteboard.jpg",
+    "url": "https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all",
+    "dateLabel": "LinkedIn · Academia"
+  },
+  {
+    "id": "ig-fiscal",
+    "platform": "instagram",
+    "handle": "@prioritynova",
+    "category": "Beneficios Impositivos",
+    "title": "Deducción en el Impuesto a las Ganancias",
+    "caption": "Los aportes destinados a planes de retiro y seguros de vida cuentan con beneficios fiscales vigentes que optimizan tu planificación anual.",
+    "image": "/images/nova/post-fiscal.jpg",
+    "url": "https://www.instagram.com/prioritynova/",
+    "dateLabel": "Instagram · Retiro & Impuestos"
+  }
+]

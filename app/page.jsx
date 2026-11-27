@@ -548,12 +548,122 @@ const FOUNDERS = [
 ];
 
 /**
+ * Optional Live Instagram JSON Feed URL (e.g. from https://behold.so).
+ * Leave empty to load from /data/social-feed.json (real extracted IG & LinkedIn posts).
+ */
+const LIVE_INSTAGRAM_FEED_URL = '';
+
+const DEFAULT_SOCIAL_POSTS = [
+  {
+    id: 'ig-inversion',
+    platform: 'instagram',
+    handle: '@prioritynova',
+    category: 'Estrategia Patrimonial',
+    title: '¿Cuál es la mejor inversión?',
+    caption:
+      'La que tiene sentido para tu objetivo. Antes de elegir un instrumento, analizamos cuatro variables clave: liquidez, riesgo, plazo y tu meta personal.',
+    image: '/images/nova/post-inversion.jpg',
+    url: 'https://www.instagram.com/prioritynova/',
+    dateLabel: 'Instagram · Educación Financiera',
+  },
+  {
+    id: 'li-zurich',
+    platform: 'linkedin',
+    handle: 'Priority Nova Consultora',
+    category: 'Alianzas Estratégicas',
+    title: 'Encuentro y cierre junto a Zurich Seguros',
+    caption:
+      'Compartimos una jornada de reconocimiento y planificación estratégica junto a directivos de Zurich, reafirmando nuestro compromiso con el respaldo internacional para cada cliente.',
+    image: '/images/nova/team-zurich.jpg',
+    url: 'https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all',
+    dateLabel: 'LinkedIn · Institucional',
+  },
+  {
+    id: 'ig-postergar',
+    platform: 'instagram',
+    handle: '@prioritynova',
+    category: 'Planificación del Retiro',
+    title: 'Postergar también es una decisión',
+    caption:
+      'Planificar empieza por entender qué querés construir. En el ahorro a largo plazo, el tiempo es el mayor multiplicador del interés compuesto.',
+    image: '/images/nova/post-postergar.jpg',
+    url: 'https://www.instagram.com/prioritynova/',
+    dateLabel: 'Instagram · Educación Financiera',
+  },
+  {
+    id: 'li-convencion',
+    platform: 'linkedin',
+    handle: 'Priority Nova Consultora',
+    category: 'Academia de Asesores',
+    title: 'Convención anual de Planificadores Financieros',
+    caption:
+      'Más de 40 profesionales reunidos en una jornada de capacitación técnica, intercambio de casos reales y visión de crecimiento bajo nuestra cultura Think Big.',
+    image: '/images/nova/team-convention.jpg',
+    url: 'https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all',
+    dateLabel: 'LinkedIn · Equipo & Cultura',
+  },
+  {
+    id: 'ig-dinero',
+    platform: 'instagram',
+    handle: '@prioritynova',
+    category: 'Arquitectura de Capital',
+    title: 'Las funciones del dinero',
+    caption:
+      'No todo el dinero debe cumplir la misma función: organizá tu patrimonio en tres capas claras — respaldo, objetivos a mediano plazo y crecimiento a largo plazo.',
+    image: '/images/nova/post-dinero.jpg',
+    url: 'https://www.instagram.com/prioritynova/',
+    dateLabel: 'Instagram · Finanzas Personales',
+  },
+  {
+    id: 'ig-familia',
+    platform: 'instagram',
+    handle: '@prioritynova',
+    category: 'Protección Familiar',
+    title: '4 razones para proteger a tu familia',
+    caption:
+      'Un seguro de vida bien estructurado garantiza liquidez inmediata, continuidad económica del hogar y transmisión patrimonial libre de juicio sucesorio.',
+    image: '/images/nova/post-familia.jpg',
+    url: 'https://www.instagram.com/prioritynova/',
+    dateLabel: 'Instagram · Protección',
+  },
+  {
+    id: 'li-capacitacion',
+    platform: 'linkedin',
+    handle: 'Priority Nova Consultora',
+    category: 'Formación Continua',
+    title: 'Mentoría semanal en nuestra sede de Diagonal Norte',
+    caption:
+      'Helena Davonis y el equipo de liderazgo coordinando talleres de venta consultiva y planificación patrimonial para asesores de CABA y todo el país.',
+    image: '/images/nova/helena-whiteboard.jpg',
+    url: 'https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all',
+    dateLabel: 'LinkedIn · Academia',
+  },
+  {
+    id: 'ig-fiscal',
+    platform: 'instagram',
+    handle: '@prioritynova',
+    category: 'Beneficios Impositivos',
+    title: 'Deducción en el Impuesto a las Ganancias',
+    caption:
+      'Los aportes destinados a planes de retiro y seguros de vida cuentan con beneficios fiscales vigentes que optimizan tu planificación anual.',
+    image: '/images/nova/post-fiscal.jpg',
+    url: 'https://www.instagram.com/prioritynova/',
+    dateLabel: 'Instagram · Retiro & Impuestos',
+  },
+];
+
+/**
  * Main Application Component — Priority Nova Editorial Home
  */
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSolutionIdx, setActiveSolutionIdx] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
+
+  // Social Feed State (IG + LinkedIn)
+  const [socialPosts, setSocialPosts] = useState(DEFAULT_SOCIAL_POSTS);
+  const [socialFilter, setSocialFilter] = useState('all');
+  const [activePost, setActivePost] = useState(null);
 
   // Live Edit Mode State (Off by default for pure production look)
   const [editMode, setEditMode] = useState(false);
@@ -585,6 +695,71 @@ export default function App() {
     }, 6500);
     return () => clearInterval(timer);
   }, [editMode]);
+
+  // Load dynamic social feed from /data/social-feed.json (and optional live Behold.so IG feed)
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(getAssetPath('/data/social-feed.json'));
+        if (res.ok) {
+          const localPosts = await res.json();
+          if (!cancelled && Array.isArray(localPosts) && localPosts.length > 0) {
+            setSocialPosts(localPosts);
+          }
+        }
+      } catch {
+        // Keep DEFAULT_SOCIAL_POSTS fallback
+      }
+
+      if (LIVE_INSTAGRAM_FEED_URL) {
+        try {
+          const liveRes = await fetch(LIVE_INSTAGRAM_FEED_URL);
+          if (liveRes.ok) {
+            const liveData = await liveRes.json();
+            const items = Array.isArray(liveData) ? liveData : liveData.posts || [];
+            const mappedIg = items.slice(0, 6).map((item, idx) => ({
+              id: item.id || `live-ig-${idx}`,
+              platform: 'instagram',
+              handle: '@prioritynova',
+              category: 'Instagram en vivo',
+              title: (item.caption || 'Publicación de @prioritynova').split('\n')[0].slice(0, 68),
+              caption: item.caption || '',
+              image: item.mediaUrl || item.thumbnailUrl || '',
+              url: item.permalink || 'https://www.instagram.com/prioritynova/',
+              dateLabel: 'Instagram · Reciente',
+            }));
+            if (!cancelled && mappedIg.length > 0) {
+              setSocialPosts((prev) => [
+                ...mappedIg,
+                ...prev.filter((p) => p.platform === 'linkedin'),
+              ]);
+            }
+          }
+        } catch {
+          // Silent fallback to local JSON
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Close post lightbox on Escape
+  useEffect(() => {
+    if (!activePost) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActivePost(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activePost]);
+
+  const filteredSocialPosts =
+    socialFilter === 'all'
+      ? socialPosts
+      : socialPosts.filter((p) => p.platform === socialFilter);
 
   // B2B Recruitment Form State
   const [recruitForm, setRecruitForm] = useState({
@@ -766,6 +941,7 @@ export default function App() {
               { label: 'Misión y Visión', href: '#mision-vision' },
               { label: 'Equipo', href: '#equipo' },
               { label: 'Prensa', href: '#prensa' },
+              { label: 'Redes', href: '#redes' },
             ].map((item) => (
               <a
                 key={item.label}
@@ -1772,6 +1948,151 @@ export default function App() {
         </section>
 
         {/* =====================================================================
+            7B. FEED DE REDES SOCIALES (INSTAGRAM & LINKEDIN)
+        ===================================================================== */}
+        <section
+          id="redes"
+          className="bg-[#F2F0EA] border-t border-hairline py-20 sm:py-24 lg:py-28"
+        >
+          <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+            {/* Header + Minimalist Platform Filter */}
+            <ScrollReveal>
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-hairline mb-12">
+                <div>
+                  <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#334155] mb-4 flex items-center gap-2">
+                    <span className="text-[#D97706] font-medium">04B /</span>
+                    <span>FEED DE REDES SOCIALES</span>
+                  </div>
+                  <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+                    Últimas publicaciones en{' '}
+                    <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em]">
+                      Instagram y LinkedIn.
+                    </span>
+                  </h2>
+                </div>
+
+                {/* Swiss Hairline Filter Tabs */}
+                <div className="inline-flex border border-hairline bg-[#FAF9F6] rounded-[2px] p-1 self-start lg:self-auto">
+                  {[
+                    { id: 'all', label: `Todas (${socialPosts.length})` },
+                    {
+                      id: 'instagram',
+                      label: `Instagram (${socialPosts.filter((p) => p.platform === 'instagram').length})`,
+                    },
+                    {
+                      id: 'linkedin',
+                      label: `LinkedIn (${socialPosts.filter((p) => p.platform === 'linkedin').length})`,
+                    },
+                  ].map((tab) => {
+                    const active = socialFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setSocialFilter(tab.id)}
+                        className={`px-3.5 py-2 font-mono-swiss text-[11px] uppercase tracking-[0.08em] rounded-[2px] transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[#071A38] text-[#FAF9F6]'
+                            : 'text-[#334155] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* 4-Column Swiss Hairline Feed Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline bg-[#FAF9F6]">
+              {filteredSocialPosts.map((post) => {
+                const isIg = post.platform === 'instagram';
+                return (
+                  <article
+                    key={post.id}
+                    onClick={() => setActivePost(post)}
+                    className="group border-r border-b border-hairline flex flex-col justify-between bg-[#FAF9F6] hover:bg-white transition-colors cursor-pointer"
+                  >
+                    <div>
+                      {/* Post Media */}
+                      <div className="relative aspect-[4/4] overflow-hidden bg-[#EAE7DF] border-b border-hairline">
+                        <img
+                          src={getAssetPath(post.image)}
+                          alt={post.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                        />
+                        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF9F6]/92 backdrop-blur-sm border border-hairline rounded-[2px] font-mono-swiss text-[10px] uppercase tracking-[0.1em] text-[#0F172A]">
+                          {isIg ? (
+                            <Instagram className="w-3 h-3 text-[#0B47A8]" />
+                          ) : (
+                            <Linkedin className="w-3 h-3 text-[#0B47A8]" />
+                          )}
+                          {isIg ? 'Instagram' : 'LinkedIn'}
+                        </div>
+                      </div>
+
+                      {/* Post Body */}
+                      <div className="p-5">
+                        <div className="font-mono-swiss text-[10px] uppercase tracking-[0.12em] text-[#64748B] mb-2">
+                          {post.category}
+                        </div>
+                        <h3 className="font-display font-semibold text-[16.5px] leading-[1.3] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#0B47A8] transition-colors mb-2.5">
+                          {post.title}
+                        </h3>
+                        <p className="text-[13.5px] leading-[1.6] text-[#334155] line-clamp-3">
+                          {post.caption}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Card Footer */}
+                    <div className="px-5 py-3.5 border-t border-hairline flex items-center justify-between text-[11px] font-mono-swiss text-[#64748B]">
+                      <span className="truncate">{post.handle}</span>
+                      <span className="inline-flex items-center gap-1 text-[#0F172A] group-hover:text-[#0B47A8] shrink-0">
+                        Ver
+                        <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Bottom Follow Strip */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p className="text-xs sm:text-[13px] text-[#64748B]">
+                Seguí nuestras publicaciones semanales sobre planificación financiera, retiro y vida en equipo.
+              </p>
+              <div className="flex flex-wrap items-center gap-5">
+                <a
+                  href="https://www.instagram.com/prioritynova/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold text-[#0F172A] hover:text-[#0B47A8] transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                  Ver todo en @prioritynova
+                  <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold text-[#0F172A] hover:text-[#0B47A8] transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                  Ver feed en LinkedIn
+                  <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
             8. RECLUTAMIENTO B2B — ACADEMIA DE PLANIFICADORES FINANCIEROS
                Deep Navy (#071A38) Band with 1px Bottom-Border Minimalist Inputs
         ===================================================================== */}
@@ -2241,6 +2562,77 @@ export default function App() {
           <ArrowUpRight className="w-3.5 h-3.5 text-[#FAF9F6]/65 group-hover:text-white arrow-shift" />
         </a>
       </div>
+
+      {/* =====================================================================
+          SOCIAL POST LIGHTBOX MODAL
+      ===================================================================== */}
+      {activePost && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePost.title}
+        >
+          <div
+            className="absolute inset-0 bg-[#071A38]/80 backdrop-blur-sm"
+            onClick={() => setActivePost(null)}
+          />
+          <div className="relative w-full max-w-3xl bg-[#FAF9F6] border border-hairline rounded-[2px] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            <div className="md:col-span-7 bg-[#071A38] flex items-center justify-center">
+              <img
+                src={getAssetPath(activePost.image)}
+                alt={activePost.title}
+                className="w-full h-full max-h-[70vh] object-contain md:object-cover"
+              />
+            </div>
+
+            <div className="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-hairline">
+                  <span className="inline-flex items-center gap-1.5 font-mono-swiss text-[10.5px] uppercase tracking-[0.12em] text-[#0B47A8]">
+                    {activePost.platform === 'instagram' ? (
+                      <Instagram className="w-3.5 h-3.5" />
+                    ) : (
+                      <Linkedin className="w-3.5 h-3.5" />
+                    )}
+                    {activePost.handle}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setActivePost(null)}
+                    aria-label="Cerrar publicación"
+                    className="p-1 text-[#334155] hover:text-[#0F172A] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="font-mono-swiss text-[10px] uppercase tracking-[0.12em] text-[#64748B] mb-2">
+                  {activePost.category}
+                </div>
+                <h3 className="font-display font-semibold text-xl tracking-[-0.02em] text-[#0F172A] mb-3">
+                  {activePost.title}
+                </h3>
+                <p className="text-sm leading-[1.68] text-[#334155]">
+                  {activePost.caption}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-hairline flex flex-col gap-3">
+                <a
+                  href={activePost.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#071A38] hover:bg-[#0B47A8] text-[#FAF9F6] font-display text-xs sm:text-[13px] font-medium rounded-[2px] transition-colors"
+                >
+                  Abrir en {activePost.platform === 'instagram' ? 'Instagram' : 'LinkedIn'}
+                  <ArrowUpRight className="w-4 h-4 arrow-shift" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
