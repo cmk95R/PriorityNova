@@ -856,6 +856,7 @@ const DiagnosticModal = ({ isOpen, onClose, initialGoal = '' }) => {
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSolutionIdx, setActiveSolutionIdx] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalInitialGoal, setModalInitialGoal] = useState('');
 
@@ -863,6 +864,32 @@ export default function App() {
   const [editMode, setEditMode] = useState(false);
   const [images, setImages] = useState(DEFAULT_IMAGES);
   const [essenceCopy, setEssenceCopy] = useState(DEFAULT_ESSENCE_COPY);
+
+  const heroGallery = [
+    {
+      src: images.hero,
+      alt: 'Equipo de asesores de Priority Nova trabajando en oficinas de Diagonal Norte, CABA',
+      caption: 'Sede Diagonal Norte · CABA',
+    },
+    {
+      src: getAssetPath('/images/nova/team-convention.jpg'),
+      alt: 'Convención anual de planificadores financieros de Priority Nova',
+      caption: 'Convención anual · Red de asesores',
+    },
+    {
+      src: getAssetPath('/images/team-thinkbig.jpg'),
+      alt: 'Equipo de Priority Nova frente al mural Think Big',
+      caption: 'Cultura Think Big · Buenos Aires',
+    },
+  ];
+
+  useEffect(() => {
+    if (editMode) return;
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % 3);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, [editMode]);
 
   // B2B Recruitment Form State
   const [recruitForm, setRecruitForm] = useState({
@@ -1149,136 +1176,138 @@ export default function App() {
 
       <main>
         {/* =====================================================================
-            2. ASYMMETRIC EDITORIAL HERO SECTION
+            2. ARCHITECTURAL EDGE-TO-EDGE SPLIT HERO
         ===================================================================== */}
-        <section id="hero" className="pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28">
-          <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
-            {/* Micro-Label Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-10 sm:mb-14 border-b border-hairline font-mono-swiss text-[11px] uppercase tracking-[0.13em] text-[#334155]">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
-                CONSULTORA EN PLANIFICACIÓN FINANCIERA · BUENOS AIRES · AR
-              </span>
-              <span className="text-[#64748B]">EVOLUCIÓN DE PRIORITY GROUP</span>
-            </div>
+        <section
+          id="hero"
+          className="relative border-b border-hairline bg-[#FAF9F6]"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-76px)] lg:max-h-[880px]">
+            {/* Left Column: Pure Typographic Hierarchy & Generous Whitespace */}
+            <div className="lg:col-span-6 flex flex-col justify-between px-5 sm:px-8 lg:pl-[max(3rem,calc((100vw-1380px)/2+3rem))] lg:pr-14 xl:pr-20 pt-12 pb-12 sm:pt-16 sm:pb-16 lg:py-16">
+              {/* Quiet Eyebrow */}
+              <div className="hero-fade">
+                <p className="font-display text-[13px] font-medium text-[#64748B] tracking-[-0.01em]">
+                  Buenos Aires — Planificación Financiera
+                </p>
+              </div>
 
-            {/* Masked Line-by-Line Editorial Headline */}
-            <div className="max-w-[1140px] mb-12 lg:mb-16">
-              <h1 className="font-display font-semibold text-[38px] sm:text-[54px] lg:text-[70px] leading-[1.03] tracking-[-0.03em] text-[#0F172A]">
-                <span className="block overflow-hidden pb-1">
-                  <span className="hero-mask-line hero-delay-1">
-                    Construí tu tranquilidad financiera
+              {/* Main Statement + Copy + Action */}
+              <div className="my-12 sm:my-16 lg:my-auto py-2">
+                <h1 className="font-display font-medium text-[42px] sm:text-[58px] xl:text-[68px] leading-[1.03] tracking-[-0.038em] text-[#0F172A] mb-7">
+                  <span className="block overflow-hidden pb-1">
+                    <span className="hero-mask-line hero-delay-1">Planificá hoy</span>
                   </span>
-                </span>
-                <span className="block overflow-hidden pb-2">
-                  <span className="hero-mask-line hero-delay-2">
-                    y protegé lo que{' '}
-                    <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em] tracking-[-0.015em]">
-                      realmente importa.
+                  <span className="block overflow-hidden pb-1">
+                    <span className="hero-mask-line hero-delay-2">el patrimonio</span>
+                  </span>
+                  <span className="block overflow-hidden pb-1">
+                    <span
+                      className="hero-mask-line"
+                      style={{ animationDelay: '0.26s' }}
+                    >
+                      de mañana<span className="text-[#0B47A8]">.</span>
                     </span>
                   </span>
-                </span>
-              </h1>
-            </div>
+                </h1>
 
-            {/* Asymmetric 12-Column Split */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              {/* Left 5 Columns: LinkedIn Slogan Subhead & Dual CTAs */}
-              <div className="lg:col-span-5 flex flex-col justify-between lg:min-h-[450px] hero-fade">
-                <div className="space-y-8">
-                  <p className="text-base sm:text-[17px] leading-[1.72] text-[#334155] max-w-[475px]">
-                    Somos una consultora en Planificación Financiera que busca dejarte siempre un
-                    paso más cerca de cumplir tus sueños. Diseñamos estrategias de retiro, ahorro y
-                    seguros patrimoniales con el respaldo de las compañías líderes del mundo.
-                  </p>
+                <p className="hero-fade text-[16px] sm:text-[17px] leading-[1.68] text-[#334155] max-w-[440px] mb-10">
+                  Acompañamos a familias, profesionales y empresas a construir capital en moneda
+                  dura, proyectar su retiro y proteger su patrimonio junto a las aseguradoras más
+                  sólidas del mundo.
+                </p>
 
-                  {/* Dual CTAs */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => openModalWithGoal('')}
-                      className="group inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-sm font-medium rounded-[2px] transition-colors cursor-pointer"
-                    >
-                      Agendá tu Diagnóstico Sin Cargo
-                      <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                    </button>
-
-                    <a
-                      href={waHeroUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center justify-center gap-2 px-5 py-4 border border-hairline hover:border-[#0F172A]/45 text-[#0F172A] font-display text-sm font-medium rounded-[2px] transition-colors"
-                    >
-                      Hablar con un Asesor
-                      <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Subtle Editorial Scroll Prompt */}
-                <div className="mt-12 lg:mt-0 pt-6 border-t border-hairline flex items-center justify-between text-[11px] font-mono-swiss uppercase tracking-[0.12em] text-[#64748B]">
-                  <span>DIAGNÓSTICO 1 A 1 · CONFIDENCIAL</span>
-                  <a
-                    href="#soluciones"
-                    className="inline-flex items-center gap-1.5 text-[#0F172A] hover:text-[#0B47A8] transition-colors"
+                <div className="hero-fade flex flex-wrap items-center gap-x-7 gap-y-4">
+                  <button
+                    type="button"
+                    onClick={() => openModalWithGoal('')}
+                    className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#071A38] hover:bg-[#0B47A8] text-[#FAF9F6] font-display text-[14px] font-medium rounded-[2px] transition-colors duration-300 cursor-pointer"
                   >
-                    EXPLORAR
-                    <ArrowDown className="w-3.5 h-3.5" />
+                    Agendá tu diagnóstico
+                    <ArrowUpRight className="w-4 h-4 arrow-shift" />
+                  </button>
+
+                  <a
+                    href={waHeroUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-underline font-display text-[14px] font-medium text-[#0F172A] hover:text-[#0B47A8] transition-colors py-1"
+                  >
+                    Hablar por WhatsApp
                   </a>
                 </div>
               </div>
 
-              {/* Right 7 Columns: Large-Format Editorial Photography (Scale 1.06 -> 1) */}
-              <div className="lg:col-span-7">
-                <div className="border border-hairline rounded-[2px] overflow-hidden bg-[#EAE7DF]">
-                  <EditableImageSlot
-                    src={images.hero}
-                    alt="Equipo y oficinas corporativas de Priority Nova en Ciudad Autónoma de Buenos Aires"
-                    editMode={editMode}
-                    label="Foto Principal · Hero"
-                    onUpload={(url) => handleImageUpload('hero', url)}
-                    containerClassName="aspect-[16/10]"
-                    imgClassName="w-full h-full object-cover hero-photo-reveal filter contrast-[1.03] saturate-[0.92]"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#071A38]/22 via-transparent to-transparent pointer-events-none" />
-                  </EditableImageSlot>
-
-                  <div className="px-4 sm:px-5 py-3 bg-[#FAF9F6] border-t border-hairline flex flex-wrap items-center justify-between gap-2 font-mono-swiss text-[11px] uppercase tracking-[0.11em] text-[#334155]">
-                    <span>PRIORITY NOVA · CULTURA THINK BIG</span>
-                    <span className="text-[#64748B]">ATENCIÓN PRESENCIAL Y ONLINE</span>
-                  </div>
-                </div>
+              {/* Quiet Grounded Institutional Footer Line */}
+              <div className="hero-fade pt-8 border-t border-hairline flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[12.5px] text-[#64748B]">
+                <span>Av. Roque Sáenz Peña 1119, CABA</span>
+                <span>+24 asesores · Evolución de Priority Group</span>
               </div>
             </div>
 
-            {/* Bottom Swiss Grid Real-Data Strip (1px Dividers) */}
-            <div className="mt-12 sm:mt-16 border-y border-hairline grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0F172A]/10">
-              <div className="py-5 md:pr-8 flex flex-col justify-between gap-1">
-                <span className="font-mono-swiss text-[10.5px] uppercase tracking-[0.13em] text-[#64748B]">
-                  01 / RED PROFESIONAL
-                </span>
-                <span className="font-display font-semibold text-base sm:text-[17px] tracking-[-0.02em] text-[#0F172A]">
-                  +24 Profesionales en Red
-                </span>
-              </div>
+            {/* Right Column: Edge-to-Edge Real Photography Showcase */}
+            <div className="lg:col-span-6 relative min-h-[380px] sm:min-h-[480px] lg:min-h-full bg-[#071A38] border-t lg:border-t-0 lg:border-l border-hairline overflow-hidden">
+              {editMode ? (
+                <EditableImageSlot
+                  src={images.hero}
+                  alt="Equipo y oficinas corporativas de Priority Nova en Ciudad Autónoma de Buenos Aires"
+                  editMode={editMode}
+                  label="Foto Principal · Hero"
+                  onUpload={(url) => handleImageUpload('hero', url)}
+                  containerClassName="w-full h-full min-h-[380px] sm:min-h-[480px]"
+                  imgClassName="w-full h-full object-cover"
+                />
+              ) : (
+                <>
+                  {heroGallery.map((slide, idx) => (
+                    <img
+                      key={slide.caption}
+                      src={slide.src}
+                      alt={slide.alt}
+                      className="absolute inset-0 w-full h-full object-cover transition-all duration-1000"
+                      style={{
+                        opacity: heroSlide === idx ? 1 : 0,
+                        transform: heroSlide === idx ? 'scale(1)' : 'scale(1.035)',
+                        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
+                    />
+                  ))}
 
-              <div className="py-5 md:px-8 flex flex-col justify-between gap-1">
-                <span className="font-mono-swiss text-[10.5px] uppercase tracking-[0.13em] text-[#64748B]">
-                  02 / METODOLOGÍA CONSULTIVA
-                </span>
-                <span className="font-display font-semibold text-base sm:text-[17px] tracking-[-0.02em] text-[#0F172A]">
-                  Arquitectura Financiera Múltiple
-                </span>
-              </div>
+                  {/* Subtle Editorial Bottom Scrim */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A38]/65 via-[#071A38]/10 to-transparent pointer-events-none" />
 
-              <div className="py-5 md:pl-8 flex flex-col justify-between gap-1">
-                <span className="font-mono-swiss text-[10.5px] uppercase tracking-[0.13em] text-[#64748B]">
-                  03 / OFICINA CENTRAL
-                </span>
-                <span className="font-display font-semibold text-base sm:text-[17px] tracking-[-0.02em] text-[#0F172A]">
-                  Sede CABA · Av. Roque Sáenz Peña 1119
-                </span>
-              </div>
+                  {/* Minimalist Magazine Caption & Slide Controls */}
+                  <div className="absolute bottom-0 inset-x-0 px-6 sm:px-8 py-6 flex items-end justify-between gap-4 z-10">
+                    <div className="text-[#FAF9F6]">
+                      <p className="font-display text-[13px] font-medium tracking-[-0.01em] text-[#FAF9F6]/90">
+                        {heroGallery[heroSlide].caption}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2" role="tablist" aria-label="Galería de Priority Nova">
+                      {heroGallery.map((slide, idx) => (
+                        <button
+                          key={slide.caption}
+                          type="button"
+                          role="tab"
+                          aria-selected={heroSlide === idx}
+                          aria-label={`Ver ${slide.caption}`}
+                          onClick={() => setHeroSlide(idx)}
+                          className="py-2 cursor-pointer focus:outline-none"
+                        >
+                          <span
+                            className={`block h-[2px] transition-all duration-500 ${
+                              heroSlide === idx
+                                ? 'w-8 bg-[#FAF9F6]'
+                                : 'w-4 bg-[#FAF9F6]/35 hover:bg-[#FAF9F6]/65'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -1289,7 +1318,7 @@ export default function App() {
         <section
           id="aliados"
           aria-label="Compañías aliadas"
-          className="border-b border-hairline bg-[#FAF9F6] pb-10 pt-2 sm:pb-12"
+          className="border-b border-hairline bg-[#FAF9F6] py-10 sm:py-12"
         >
           <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 mb-7 flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono-swiss text-[11px] uppercase tracking-[0.13em] text-[#334155]">
