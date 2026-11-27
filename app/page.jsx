@@ -219,66 +219,56 @@ const GlobalStyles = () => (
   `}</style>
 );
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const getAssetPath = (path) => (path && path.startsWith('/') ? `${BASE_PATH}${path}` : path);
+
 /**
  * PriorityNovaLogo
- * Modernized vector imagotype for PRIORITY nova:
- * - Minimal geometric concentric globe in Royal Blue (#0B47A8) or White (dark variant)
- * - Bold geometric 'PRIORITY' + sober thin lowercase 'nova'
- * - Optional micro-subtitle 'PLANIFICACIÓN FINANCIERA'
+ * Official Priority Nova emblem (from IG/LinkedIn) paired with horizontal wordmark.
  */
 const PriorityNovaLogo = ({ variant = 'light', showSubtitle = false }) => {
   const isDark = variant === 'dark';
-  const globeColor = isDark ? '#FAF9F6' : '#0B47A8';
-  const priorityColor = isDark ? '#FAF9F6' : '#0B47A8';
-  const novaColor = isDark ? 'rgba(250, 249, 246, 0.78)' : '#0F172A';
-  const subColor = isDark ? 'rgba(250, 249, 246, 0.48)' : '#64748B';
+  const priorityColor = isDark ? '#FAF9F6' : '#071A38';
+  const novaColor = '#D97706';
+  const subColor = isDark ? 'rgba(250, 249, 246, 0.52)' : '#64748B';
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      <svg
-        width={showSubtitle ? '36' : '32'}
-        height={showSubtitle ? '36' : '32'}
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
+      <div
+        className={`shrink-0 overflow-hidden flex items-center justify-center ${
+          isDark
+            ? 'w-11 h-11 rounded-[3px] bg-[#FAF9F6] p-0.5'
+            : 'w-11 h-11 sm:w-12 sm:h-12'
+        }`}
       >
-        {/* Outer precision circle */}
-        <circle cx="18" cy="18" r="15.25" stroke={globeColor} strokeWidth="1.35" />
-        {/* Concentric inner orbital ring */}
-        <circle cx="18" cy="18" r="10.2" stroke={globeColor} strokeWidth="1.1" strokeOpacity="0.82" />
-        {/* Meridian ellipse */}
-        <ellipse cx="18" cy="18" rx="5.8" ry="15.25" stroke={globeColor} strokeWidth="1.1" />
-        {/* Equatorial & latitude hairlines */}
-        <path d="M2.8 18H33.2" stroke={globeColor} strokeWidth="1" strokeOpacity="0.72" />
-        <path d="M5.4 12H30.6" stroke={globeColor} strokeWidth="0.95" strokeOpacity="0.52" />
-        <path d="M5.4 24H30.6" stroke={globeColor} strokeWidth="0.95" strokeOpacity="0.52" />
-        {/* Center focus point */}
-        <circle cx="18" cy="18" r="2" fill={isDark ? '#D97706' : '#0B47A8'} />
-      </svg>
+        <img
+          src={getAssetPath('/images/prioritynova-logo.jpg')}
+          alt="Logo oficial Priority Nova"
+          className={`w-full h-full object-contain ${isDark ? '' : 'mix-blend-multiply'}`}
+        />
+      </div>
 
       <div className="flex flex-col justify-center">
         <div className="flex items-baseline gap-1.5 leading-none">
           <span
-            className="font-display font-bold tracking-[0.09em] text-[15px] sm:text-[16.5px]"
+            className="font-display font-bold tracking-[0.11em] text-[15px] sm:text-[16.5px]"
             style={{ color: priorityColor }}
           >
             PRIORITY
           </span>
           <span
-            className="font-display font-light tracking-[0.03em] text-[15.5px] sm:text-[17px]"
+            className="font-display font-semibold tracking-[0.14em] text-[14.5px] sm:text-[16px]"
             style={{ color: novaColor }}
           >
-            nova
+            NOVA
           </span>
         </div>
         {showSubtitle && (
           <span
-            className="font-mono-swiss text-[8.5px] uppercase tracking-[0.18em] mt-1 leading-none"
+            className="font-mono-swiss text-[8.5px] uppercase tracking-[0.17em] mt-1 leading-none"
             style={{ color: subColor }}
           >
-            PLANIFICACIÓN FINANCIERA
+            ENERGÍA QUE TRANSFORMA
           </span>
         )}
       </div>
@@ -411,9 +401,6 @@ const EditableImageSlot = ({
     </div>
   );
 };
-
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
-const getAssetPath = (path) => (path && path.startsWith('/') ? `${BASE_PATH}${path}` : path);
 
 /**
  * Default High-Resolution Editorial Photography
