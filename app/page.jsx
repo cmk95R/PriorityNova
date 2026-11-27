@@ -953,16 +953,12 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Right: Separated Recruitment Link with Emerald Dot + Sober Royal Blue CTA */}
+          {/* Right: Recruitment Link + Advisor CTA */}
           <div className="hidden lg:flex items-center gap-7">
             <a
               href="#reclutamiento"
-              className="inline-flex items-center gap-2 font-display text-[13px] font-medium text-[#0F172A] hover:text-[#0B47A8] transition-colors"
+              className="font-display text-[13.5px] font-medium text-[#334155] hover:text-[#0B47A8] transition-colors"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="dot-active-pulse absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
-              </span>
               Sumate al Equipo
             </a>
 
@@ -1171,7 +1167,7 @@ export default function App() {
         </section>
 
         {/* =====================================================================
-            3. STRATEGIC PARTNERS MARQUEE (PURE CSS INFINITE LOOP)
+            3. STRATEGIC PARTNERS MARQUEE
         ===================================================================== */}
         <section
           id="aliados"
@@ -1179,11 +1175,11 @@ export default function App() {
           className="border-b border-hairline bg-[#FAF9F6] py-10 sm:py-12"
         >
           <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 mb-7 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-mono-swiss text-[11px] uppercase tracking-[0.13em] text-[#334155]">
-              COMPAÑÍAS ALIADAS · RESPALDO INTERNACIONAL
+            <p className="font-display text-[13px] font-medium text-[#64748B]">
+              Compañías aseguradoras con las que trabajamos
             </p>
-            <p className="font-mono-swiss text-[11px] text-[#64748B]">
-              Solvencia comprobada en retiro, vida y riesgos patrimoniales
+            <p className="text-[13px] text-[#64748B] hidden sm:block">
+              Retiro, vida y riesgos patrimoniales
             </p>
           </div>
 
@@ -1206,21 +1202,15 @@ export default function App() {
               {[...PARTNERS, ...PARTNERS, ...PARTNERS, ...PARTNERS].map((partner, idx) => (
                 <div
                   key={`${partner.name}-${idx}`}
-                  className="flex items-center px-8 sm:px-14 shrink-0"
+                  className="flex items-center px-10 sm:px-16 shrink-0"
                 >
                   <img
                     src={partner.logo}
                     alt={`Logo ${partner.name}`}
                     title={partner.name}
                     loading="lazy"
-                    className={`${partner.heightClass} w-auto max-w-[165px] object-contain mix-blend-multiply grayscale opacity-65 hover:grayscale-0 hover:opacity-100 transition-all duration-300 select-none`}
+                    className={`${partner.heightClass} w-auto max-w-[165px] object-contain mix-blend-multiply grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 select-none`}
                   />
-                  <span
-                    aria-hidden="true"
-                    className="ml-16 sm:ml-24 text-[#0F172A]/15 font-mono-swiss text-xs select-none"
-                  >
-                    /
-                  </span>
                 </div>
               ))}
             </div>
@@ -1228,7 +1218,7 @@ export default function App() {
         </section>
 
         {/* =====================================================================
-            4. SOLUCIONES — SPLIT-SCREEN STICKY (SWISS EDITORIAL ACCORDION)
+            4. SOLUCIONES — SPLIT-SCREEN STICKY ACCORDION
         ===================================================================== */}
         <section id="soluciones" className="py-20 sm:py-28 lg:py-32">
           <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -1236,26 +1226,22 @@ export default function App() {
               {/* Left Sticky Column (5 cols) */}
               <div className="lg:col-span-5 lg:sticky lg:top-28">
                 <ScrollReveal>
-                  <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#334155] mb-4 flex items-center gap-2">
-                    <span className="text-[#D97706] font-medium">01 /</span>
-                    <span>SOLUCIONES INTEGRALES</span>
-                  </div>
+                  <p className="font-display text-[13px] font-medium text-[#64748B] mb-4">
+                    Soluciones
+                  </p>
 
-                  <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-[#0F172A] mb-5">
-                    Estrategias claras,{' '}
-                    <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em]">
-                      sin letra chica.
-                    </span>
+                  <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.035em] text-[#0F172A] mb-5">
+                    Estrategias claras, sin letra chica.
                   </h2>
 
-                  <p className="text-sm sm:text-[15.5px] text-[#334155] leading-relaxed mb-8 max-w-md">
+                  <p className="text-sm sm:text-[16px] text-[#334155] leading-[1.68] mb-10 max-w-md">
                     Analizamos tu etapa de vida, ingresos y horizonte patrimonial para estructurar
                     soluciones sólidas junto a las aseguradoras más confiables del mundo.
                   </p>
                 </ScrollReveal>
 
-                {/* Crossfading Editorial Photo synced to active accordion item */}
-                <div className="hidden lg:block border border-hairline rounded-[2px] overflow-hidden bg-[#EAE7DF]">
+                {/* Clean Crossfading Photo synced to active accordion item */}
+                <div className="hidden lg:block overflow-hidden rounded-[2px] bg-[#EAE7DF]">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     {SOLUTIONS.map((sol, idx) => (
                       <img
@@ -1265,23 +1251,16 @@ export default function App() {
                         className="absolute inset-0 w-full h-full object-cover transition-all duration-700"
                         style={{
                           opacity: activeSolutionIdx === idx ? 1 : 0,
-                          transform: activeSolutionIdx === idx ? 'scale(1)' : 'scale(1.04)',
+                          transform: activeSolutionIdx === idx ? 'scale(1)' : 'scale(1.03)',
                           transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                         }}
                       />
                     ))}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071A38]/35 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#FAF9F6]/92 backdrop-blur-sm font-mono-swiss text-[10.5px] font-medium tracking-[0.12em] text-[#0F172A] rounded-[2px]">
-                      0{activeSolutionIdx + 1} / 03
-                    </div>
-                  </div>
-                  <div className="px-4 py-3 bg-[#FAF9F6] border-t border-hairline font-mono-swiss text-[10.5px] uppercase tracking-[0.11em] text-[#334155]">
-                    {activeSolution.caption}
                   </div>
                 </div>
               </div>
 
-              {/* Right Column (7 cols): 3 Expandable Editorial Blocks separated by 1px */}
+              {/* Right Column (7 cols): 3 Expandable Blocks separated by 1px */}
               <div className="lg:col-span-7 border-t border-hairline">
                 {SOLUTIONS.map((sol, idx) => {
                   const isActive = activeSolutionIdx === idx;
@@ -1290,40 +1269,29 @@ export default function App() {
                       key={sol.id}
                       onClick={() => setActiveSolutionIdx(idx)}
                       className={`border-b border-hairline transition-colors duration-300 cursor-pointer ${
-                        isActive ? 'bg-[#F2F0EA]/75' : 'bg-transparent hover:bg-[#F2F0EA]/35'
+                        isActive ? 'bg-[#F2F0EA]/65' : 'bg-transparent hover:bg-[#F2F0EA]/30'
                       }`}
                     >
                       <div className="py-8 sm:py-10 px-4 sm:px-6">
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="flex items-baseline gap-4 sm:gap-6">
-                            <span
-                              className={`font-mono-swiss text-sm sm:text-[15px] font-medium shrink-0 transition-colors ${
-                                isActive ? 'text-[#D97706]' : 'text-[#64748B]'
-                              }`}
-                            >
-                              {sol.index}
-                            </span>
-                            <div>
-                              <h3 className="font-display font-semibold text-xl sm:text-2xl lg:text-[26px] tracking-[-0.03em] text-[#0F172A] leading-snug">
-                                {sol.title}
-                              </h3>
-                              <p className="mt-3 text-sm sm:text-[15.5px] leading-relaxed text-[#334155] max-w-xl">
-                                {sol.summary}
-                              </p>
-                            </div>
+                        <div className="flex items-start justify-between gap-6">
+                          <div>
+                            <h3 className="font-display font-medium text-xl sm:text-2xl lg:text-[26px] tracking-[-0.03em] text-[#0F172A] leading-snug">
+                              {sol.title}
+                            </h3>
+                            <p className="mt-3 text-sm sm:text-[15.5px] leading-relaxed text-[#334155] max-w-xl">
+                              {sol.summary}
+                            </p>
                           </div>
 
                           <span
-                            className={`shrink-0 mt-1 w-8 h-8 border rounded-[2px] flex items-center justify-center transition-colors ${
-                              isActive
-                                ? 'border-[#0B47A8] bg-[#0B47A8] text-[#FAF9F6]'
-                                : 'border-hairline text-[#334155]'
+                            className={`shrink-0 mt-1.5 text-[#0F172A] transition-opacity ${
+                              isActive ? 'opacity-100' : 'opacity-45'
                             }`}
                           >
                             {isActive ? (
-                              <Minus className="w-3.5 h-3.5" />
+                              <Minus className="w-5 h-5 stroke-[1.5]" />
                             ) : (
-                              <Plus className="w-3.5 h-3.5" />
+                              <Plus className="w-5 h-5 stroke-[1.5]" />
                             )}
                           </span>
                         </div>
@@ -1337,9 +1305,9 @@ export default function App() {
                           }}
                         >
                           <div className="overflow-hidden">
-                            <div className="pt-6 sm:pl-12">
+                            <div className="pt-6">
                               {/* Mobile Visual Thumbnail */}
-                              <div className="lg:hidden mb-5 border border-hairline rounded-[2px] overflow-hidden aspect-[16/9]">
+                              <div className="lg:hidden mb-5 rounded-[2px] overflow-hidden aspect-[16/9]">
                                 <img
                                   src={sol.image}
                                   alt={sol.title}
@@ -1351,15 +1319,15 @@ export default function App() {
                                 {sol.details.map((item, i) => (
                                   <li
                                     key={i}
-                                    className="flex items-start gap-3 text-sm text-[#0F172A]/90 leading-relaxed"
+                                    className="flex items-start gap-3 text-sm text-[#0F172A]/85 leading-relaxed"
                                   >
-                                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0B47A8] shrink-0" />
+                                    <span className="mt-2 w-1 h-1 rounded-full bg-[#0B47A8] shrink-0" />
                                     <span>{item}</span>
                                   </li>
                                 ))}
                               </ul>
 
-                              <div className="flex flex-wrap items-center gap-5">
+                              <div className="flex flex-wrap items-center gap-6">
                                 <a
                                   href={`https://wa.me/5491121526450?text=${encodeURIComponent(
                                     `Hola Priority Nova, quisiera consultar por ${sol.title}.`
@@ -1367,7 +1335,7 @@ export default function App() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="group inline-flex items-center gap-2 px-5 py-3 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-[13px] font-medium rounded-[2px] transition-colors"
+                                  className="group inline-flex items-center gap-2 px-5 py-3 bg-[#071A38] hover:bg-[#0B47A8] text-[#FAF9F6] font-display text-[13.5px] font-medium rounded-[2px] transition-colors"
                                 >
                                   Consultar por esta área
                                   <ArrowUpRight className="w-4 h-4 arrow-shift" />
@@ -1377,7 +1345,7 @@ export default function App() {
                                   <a
                                     href={`mailto:${sol.directEmail}`}
                                     onClick={(e) => e.stopPropagation()}
-                                    className="editorial-underline font-mono-swiss text-[11.5px] text-[#334155] hover:text-[#0B47A8]"
+                                    className="editorial-underline font-display text-[13px] text-[#334155] hover:text-[#0B47A8]"
                                   >
                                     {sol.directEmail}
                                   </a>
@@ -1408,12 +1376,11 @@ export default function App() {
               <div className="lg:col-span-5 lg:sticky lg:top-28">
                 <ScrollReveal>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#334155] flex items-center gap-2">
-                      <span className="text-[#D97706] font-medium">02 /</span>
-                      <span>NUESTRA ESENCIA</span>
-                    </div>
+                    <p className="font-display text-[13px] font-medium text-[#64748B]">
+                      Nuestra esencia
+                    </p>
                     {editMode && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#D97706]/15 text-[#92400E] font-mono-swiss text-[10px] uppercase tracking-[0.1em] rounded-[2px]">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#D97706]/15 text-[#92400E] font-display text-[11px] font-medium rounded-[2px]">
                         <Pencil className="w-3 h-3" />
                         Editable
                       </span>
@@ -1464,7 +1431,7 @@ export default function App() {
                     </div>
                   ) : (
                     <>
-                      <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[40px] leading-[1.08] tracking-[-0.03em] text-[#0F172A] mb-6">
+                      <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[40px] leading-[1.08] tracking-[-0.035em] text-[#0F172A] mb-6">
                         {essenceCopy.architectureTitle}
                       </h2>
 
@@ -1474,24 +1441,17 @@ export default function App() {
                       </div>
                     </>
                   )}
-
-                  {/* Minimal Swiss Structural Note */}
-                  <div className="mt-8 pt-6 border-t border-hairline flex items-center justify-between font-mono-swiss text-[11px] uppercase tracking-[0.11em] text-[#64748B]">
-                    <span>PRIORITY GROUP → PRIORITY NOVA</span>
-                    <span className="text-[#0B47A8]">+10 AÑOS</span>
-                  </div>
                 </ScrollReveal>
               </div>
 
-              {/* Right Column (7 cols): Exact LinkedIn Misión & Visión Editorial Blocks */}
+              {/* Right Column (7 cols): Exact LinkedIn Misión & Visión */}
               <div className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-hairline lg:pl-14 pt-10 lg:pt-0 divide-y divide-[#0F172A]/10">
-                {/* 01 / NUESTRA MISIÓN */}
+                {/* Misión */}
                 <ScrollReveal>
                   <article className="pb-12 sm:pb-14">
-                    <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#0B47A8] font-medium mb-4 flex items-center gap-2">
-                      <span className="text-[#D97706]">01 /</span>
-                      <span>NUESTRA MISIÓN</span>
-                    </div>
+                    <p className="font-display text-[13px] font-medium text-[#0B47A8] mb-3">
+                      Misión
+                    </p>
 
                     {editMode ? (
                       <div className="space-y-3">
@@ -1514,10 +1474,10 @@ export default function App() {
                       </div>
                     ) : (
                       <>
-                        <h3 className="font-display font-semibold text-2xl sm:text-3xl lg:text-[34px] leading-[1.12] tracking-[-0.03em] text-[#0F172A] mb-5">
+                        <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-[32px] leading-[1.15] tracking-[-0.03em] text-[#0F172A] mb-5">
                           “{essenceCopy.missionTitle}”
                         </h3>
-                        <p className="text-base sm:text-[17px] leading-[1.78] text-[#334155]">
+                        <p className="text-base sm:text-[16.5px] leading-[1.75] text-[#334155]">
                           {essenceCopy.missionText}
                         </p>
                       </>
@@ -1525,13 +1485,12 @@ export default function App() {
                   </article>
                 </ScrollReveal>
 
-                {/* 02 / NUESTRA VISIÓN */}
+                {/* Visión */}
                 <ScrollReveal delay={110}>
                   <article className="pt-12 sm:pt-14 pb-10">
-                    <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#0B47A8] font-medium mb-4 flex items-center gap-2">
-                      <span className="text-[#D97706]">02 /</span>
-                      <span>NUESTRA VISIÓN</span>
-                    </div>
+                    <p className="font-display text-[13px] font-medium text-[#0B47A8] mb-3">
+                      Visión
+                    </p>
 
                     {editMode ? (
                       <div className="space-y-3">
@@ -1554,10 +1513,10 @@ export default function App() {
                       </div>
                     ) : (
                       <>
-                        <h3 className="font-display font-semibold text-2xl sm:text-3xl lg:text-[34px] leading-[1.12] tracking-[-0.03em] text-[#0F172A] mb-5">
+                        <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-[32px] leading-[1.15] tracking-[-0.03em] text-[#0F172A] mb-5">
                           “{essenceCopy.visionTitle}”
                         </h3>
-                        <p className="text-base sm:text-[17px] leading-[1.78] text-[#334155]">
+                        <p className="text-base sm:text-[16.5px] leading-[1.75] text-[#334155]">
                           {essenceCopy.visionText}
                         </p>
                       </>
@@ -1565,32 +1524,26 @@ export default function App() {
                   </article>
                 </ScrollReveal>
 
-                {/* Tabular Key Indicators */}
+                {/* Key Figures */}
                 <ScrollReveal delay={160}>
-                  <div className="pt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <div className="pt-10 grid grid-cols-3 gap-6">
                     <div>
-                      <div className="font-mono-swiss text-2xl font-medium text-[#0F172A] tracking-[-0.02em]">
+                      <div className="font-display text-2xl sm:text-3xl font-medium text-[#0F172A] tracking-[-0.03em]">
                         +24
                       </div>
-                      <div className="font-mono-swiss text-[10.5px] uppercase tracking-[0.11em] text-[#64748B] mt-1">
-                        Asesores en red
-                      </div>
+                      <div className="text-xs text-[#64748B] mt-1">Asesores en red</div>
                     </div>
                     <div>
-                      <div className="font-mono-swiss text-2xl font-medium text-[#0F172A] tracking-[-0.02em]">
-                        6+
+                      <div className="font-display text-2xl sm:text-3xl font-medium text-[#0F172A] tracking-[-0.03em]">
+                        6
                       </div>
-                      <div className="font-mono-swiss text-[10.5px] uppercase tracking-[0.11em] text-[#64748B] mt-1">
-                        Aseguradoras aliadas
-                      </div>
+                      <div className="text-xs text-[#64748B] mt-1">Aseguradoras aliadas</div>
                     </div>
                     <div>
-                      <div className="font-mono-swiss text-2xl font-medium text-[#0F172A] tracking-[-0.02em]">
-                        933+
+                      <div className="font-display text-2xl sm:text-3xl font-medium text-[#0F172A] tracking-[-0.03em]">
+                        +10 años
                       </div>
-                      <div className="font-mono-swiss text-[10.5px] uppercase tracking-[0.11em] text-[#64748B] mt-1">
-                        Comunidad LinkedIn
-                      </div>
+                      <div className="text-xs text-[#64748B] mt-1">De trayectoria</div>
                     </div>
                   </div>
                 </ScrollReveal>
@@ -1600,7 +1553,7 @@ export default function App() {
         </section>
 
         {/* =====================================================================
-            6. SOCIOS FUNDADORES Y EQUIPO REAL (+24 ASESORES · CULTURA THINK BIG)
+            6. SOCIOS FUNDADORES Y EQUIPO
         ===================================================================== */}
         <section
           id="equipo"
@@ -1611,33 +1564,29 @@ export default function App() {
             <ScrollReveal>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-hairline mb-14 items-end">
                 <div className="lg:col-span-7">
-                  <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#334155] mb-4 flex items-center gap-2">
-                    <span className="text-[#D97706] font-medium">03 /</span>
-                    <span>SOCIOS FUNDADORES &amp; EQUIPO REAL</span>
-                  </div>
-                  <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[44px] leading-[1.06] tracking-[-0.03em] text-[#0F172A]">
-                    Las personas detrás de{' '}
-                    <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em]">
-                      Priority Nova.
-                    </span>
+                  <p className="font-display text-[13px] font-medium text-[#64748B] mb-4">
+                    Equipo
+                  </p>
+                  <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">
+                    Las personas detrás de Priority Nova.
                   </h2>
                 </div>
                 <div className="lg:col-span-5">
-                  <p className="text-sm sm:text-[15.5px] text-[#334155] leading-relaxed">
-                    Sin siluetas de stock ni respuestas automatizadas. Conocé a los socios fundadores
-                    y a la red de más de 24 planificadores que te acompañan en cada decisión.
+                  <p className="text-sm sm:text-[15.5px] text-[#334155] leading-[1.68]">
+                    Un equipo de socios fundadores y más de 24 planificadores que te acompañan de
+                    forma directa, cercana y transparente en cada decisión.
                   </p>
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* 3-Column Editorial Portrait Grid (Aspect 3:4, Grayscale-to-Color Hover) */}
+            {/* 3-Column Editorial Portrait Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 border-t md:border-t-0 md:border-l border-hairline mb-16">
               {FOUNDERS.map((founder, idx) => (
                 <ScrollReveal key={founder.key} delay={idx * 90}>
                   <article className="group h-full flex flex-col justify-between md:border-r border-b border-hairline py-8 md:p-7 first:pt-2 md:first:pt-7">
                     <div>
-                      <div className="border border-hairline rounded-[2px] overflow-hidden bg-[#EAE7DF] mb-6">
+                      <div className="rounded-[2px] overflow-hidden bg-[#EAE7DF] mb-6">
                         <EditableImageSlot
                           src={images[founder.key]}
                           alt={`${founder.name} — ${founder.role}`}
@@ -1649,17 +1598,11 @@ export default function App() {
                         />
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="font-mono-swiss text-[10.5px] uppercase tracking-[0.12em] text-[#0B47A8] font-medium">
-                          {founder.index} SOCIOS FUNDADORES
-                        </span>
-                      </div>
-
-                      <h3 className="font-display font-semibold text-xl sm:text-2xl tracking-[-0.03em] text-[#0F172A] mb-1">
+                      <h3 className="font-display font-medium text-xl sm:text-2xl tracking-[-0.025em] text-[#0F172A] mb-1">
                         {founder.name}
                       </h3>
 
-                      <p className="font-mono-swiss text-[11px] text-[#64748B] leading-snug mb-4">
+                      <p className="text-[13px] text-[#0B47A8] leading-snug mb-4">
                         {founder.role}
                       </p>
 
@@ -1685,24 +1628,24 @@ export default function App() {
 
             {/* Featured Executive Quote in Newsreader Italic */}
             <ScrollReveal>
-              <div className="border-y border-hairline py-12 sm:py-14 mb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-3 font-mono-swiss text-[11px] uppercase tracking-[0.13em] text-[#64748B]">
-                  DIRECCIÓN EJECUTIVA · CULTURA THINK BIG
+              <div className="border-y border-hairline py-12 sm:py-16 mb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-3 text-[13px] font-medium text-[#64748B] pt-1">
+                  Dirección Ejecutiva
                 </div>
                 <div className="lg:col-span-9">
-                  <blockquote className="font-serif-editorial text-2xl sm:text-3xl lg:text-[34px] leading-[1.28] tracking-[-0.01em] text-[#0F172A] mb-4">
+                  <blockquote className="font-serif-editorial text-2xl sm:text-3xl lg:text-[34px] leading-[1.3] tracking-[-0.01em] text-[#0F172A] mb-5">
                     “Planificar a tiempo transforma la incertidumbre en libertad. Bajo nuestra
-                    cultura THINK BIG acompañamos a cada familia a tomar decisiones patrimoniales
+                    cultura Think Big acompañamos a cada familia a tomar decisiones patrimoniales
                     con criterio, respaldo real y mirada de largo plazo.”
                   </blockquote>
-                  <cite className="not-italic font-mono-swiss text-[11px] uppercase tracking-[0.12em] text-[#0B47A8]">
-                    HELENA DAVONIS, GUSTAVO LUSZCZUK &amp; SERGIO NAVARRO
+                  <cite className="not-italic text-[13px] font-medium text-[#64748B]">
+                    Helena Davonis, Gustavo Luszczuk y Sergio Navarro
                   </cite>
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Full-Width Horizontal Team & Culture THINK BIG Feature Banner */}
+            {/* Clean Horizontal Team Banner */}
             <ScrollReveal>
               <div className="border border-hairline rounded-[2px] bg-[#F2F0EA] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7">
@@ -1713,31 +1656,24 @@ export default function App() {
                     label="Equipo de Asesores · Cultura THINK BIG"
                     onUpload={(url) => handleImageUpload('team', url)}
                     containerClassName="h-full min-h-[290px] sm:min-h-[380px]"
-                    imgClassName="w-full h-full object-cover filter contrast-[1.02] saturate-[0.94]"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071A38]/35 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute bottom-4 left-4 px-3 py-1.5 bg-[#FAF9F6]/92 backdrop-blur-sm font-mono-swiss text-[10.5px] uppercase tracking-[0.12em] text-[#0F172A] rounded-[2px]">
-                      +24 ASESORES · SEDE CABA · CULTURA THINK BIG
-                    </div>
-                  </EditableImageSlot>
+                    imgClassName="w-full h-full object-cover"
+                  />
                 </div>
 
                 <div className="lg:col-span-5 p-7 sm:p-10 lg:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-hairline">
                   <div>
-                    <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#0B47A8] font-medium mb-4 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
-                      EQUIPO DE ASESORES &amp; CULTURA THINK BIG
-                    </div>
+                    <p className="font-display text-[13px] font-medium text-[#64748B] mb-4">
+                      Cultura Think Big
+                    </p>
 
-                    <h3 className="font-display font-semibold text-2xl sm:text-[28px] leading-[1.14] tracking-[-0.03em] text-[#0F172A] mb-4">
+                    <h3 className="font-display font-medium text-2xl sm:text-[28px] leading-[1.14] tracking-[-0.03em] text-[#0F172A] mb-4">
                       Una red de más de 24 profesionales comprometidos con tu economía real.
                     </h3>
 
                     <p className="text-sm sm:text-[15px] text-[#334155] leading-[1.72] mb-8">
-                      En nuestras oficinas de Ciudad Autónoma de Buenos Aires combinamos formación
-                      técnica rigurosa con un trato humano, business-casual y transparente. Cada
-                      asesor de Priority Nova se capacita permanentemente para brindarte respuestas
-                      claras y seguimiento personal.
+                      En nuestras oficinas de Diagonal Norte combinamos formación técnica rigurosa
+                      con un trato cercano y transparente. Cada asesor de Priority Nova se capacita
+                      permanentemente para brindarte respuestas claras y seguimiento personal.
                     </p>
                   </div>
 
@@ -1766,7 +1702,7 @@ export default function App() {
         </section>
 
         {/* =====================================================================
-            7. PRENSA, EDUCACIÓN FINANCIERA Y COMUNIDAD (MODERNIZACIÓN DE /NOTICIAS/)
+            7. PRENSA Y DIVULGACIÓN
         ===================================================================== */}
         <section
           id="prensa"
@@ -1776,27 +1712,23 @@ export default function App() {
             <ScrollReveal>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-hairline">
                 <div>
-                  <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#334155] mb-4 flex items-center gap-2">
-                    <span className="text-[#D97706] font-medium">04 /</span>
-                    <span>PRENSA, EDUCACIÓN FINANCIERA &amp; COMUNIDAD</span>
-                  </div>
-                  <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
-                    Presencia institucional y{' '}
-                    <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em]">
-                      divulgación activa.
-                    </span>
+                  <p className="font-display text-[13px] font-medium text-[#64748B] mb-4">
+                    Prensa y divulgación
+                  </p>
+                  <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.035em] text-[#0F172A]">
+                    Presencia institucional y charlas abiertas.
                   </h2>
                 </div>
 
-                <p className="font-mono-swiss text-[11px] uppercase tracking-[0.11em] text-[#64748B]">
-                  MEDIOS · CHARLAS CPACF · ECOSISTEMA DIGITAL
+                <p className="text-[13px] text-[#64748B]">
+                  Medios gráficos y ciclos de educación financiera
                 </p>
               </div>
             </ScrollReveal>
 
-            {/* Structured 1px Hairline Editorial List */}
+            {/* Clean 2-Item Hairline Editorial List */}
             <div className="divide-y divide-[#0F172A]/10">
-              {/* 01 / MEDIOS · REVISTA NOTICIAS */}
+              {/* Revista Noticias */}
               <ScrollReveal>
                 <a
                   href="https://noticias.perfil.com/noticias/empresas-y-protagonistas/priority-group-asesoramiento-a-la-medida-de-cada-hogar-argentino.phtml"
@@ -1804,22 +1736,18 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="group grid grid-cols-1 lg:grid-cols-12 gap-6 py-10 sm:py-12 items-start hover:bg-[#F2F0EA]/60 transition-colors px-3 sm:px-5 -mx-3 sm:-mx-5"
                 >
-                  <div className="lg:col-span-3 flex flex-col gap-1.5">
-                    <span className="inline-flex items-center gap-2 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#0B47A8]">
-                      <span className="text-[#D97706]">01 /</span>
-                      MEDIOS · REVISTA NOTICIAS
+                  <div className="lg:col-span-3 flex flex-col gap-1">
+                    <span className="font-display text-[13px] font-semibold text-[#0B47A8]">
+                      Revista Noticias
                     </span>
-                    <span className="font-mono-swiss text-[11px] text-[#64748B]">
-                      Nota Central · Empresas y Protagonistas
+                    <span className="text-xs text-[#64748B]">
+                      Empresas y Protagonistas
                     </span>
                   </div>
 
                   <div className="lg:col-span-7">
-                    <h3 className="font-display font-semibold text-xl sm:text-2xl lg:text-[26px] leading-[1.2] tracking-[-0.03em] text-[#0F172A] group-hover:text-[#0B47A8] transition-colors mb-3">
-                      Trayectoria consultiva y cultura del ahorro:{' '}
-                      <span className="font-serif-editorial font-normal text-[1.05em]">
-                        “Asesoramiento a la medida de cada hogar argentino”.
-                      </span>
+                    <h3 className="font-display font-medium text-xl sm:text-2xl lg:text-[25px] leading-[1.22] tracking-[-0.025em] text-[#0F172A] group-hover:text-[#0B47A8] transition-colors mb-3">
+                      “Asesoramiento a la medida de cada hogar argentino”
                     </h3>
                     <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
                       Artículo central dedicado al recorrido de la firma, el valor del
@@ -1829,7 +1757,7 @@ export default function App() {
                   </div>
 
                   <div className="lg:col-span-2 flex lg:justify-end items-center">
-                    <span className="inline-flex items-center gap-1.5 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#0F172A] group-hover:text-[#0B47A8]">
+                    <span className="inline-flex items-center gap-1.5 font-display text-[13px] font-medium text-[#0F172A] group-hover:text-[#0B47A8]">
                       Leer nota
                       <ArrowUpRight className="w-4 h-4 arrow-shift" />
                     </span>
@@ -1837,25 +1765,21 @@ export default function App() {
                 </a>
               </ScrollReveal>
 
-              {/* 02 / EDUCACIÓN FINANCIERA · CPACF */}
+              {/* CPACF */}
               <ScrollReveal delay={90}>
                 <div className="group grid grid-cols-1 lg:grid-cols-12 gap-6 py-10 sm:py-12 items-start hover:bg-[#F2F0EA]/60 transition-colors px-3 sm:px-5 -mx-3 sm:-mx-5">
-                  <div className="lg:col-span-3 flex flex-col gap-1.5">
-                    <span className="inline-flex items-center gap-2 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#0F172A]">
-                      <span className="text-[#D97706]">02 /</span>
-                      EDUCACIÓN FINANCIERA · CPACF
+                  <div className="lg:col-span-3 flex flex-col gap-1">
+                    <span className="font-display text-[13px] font-semibold text-[#0F172A]">
+                      Educación Financiera · CPACF
                     </span>
-                    <span className="font-mono-swiss text-[11px] text-[#64748B]">
-                      Colegio Público de la Abogacía · CABA
+                    <span className="text-xs text-[#64748B]">
+                      Colegio Público de la Abogacía, CABA
                     </span>
                   </div>
 
                   <div className="lg:col-span-7">
-                    <h3 className="font-display font-semibold text-xl sm:text-2xl lg:text-[26px] leading-[1.2] tracking-[-0.03em] text-[#0F172A] mb-3">
-                      Ciclo de charlas:{' '}
-                      <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em]">
-                        “Finanzas Sanas: Cómo conquistar tu economía”.
-                      </span>
+                    <h3 className="font-display font-medium text-xl sm:text-2xl lg:text-[25px] leading-[1.22] tracking-[-0.025em] text-[#0F172A] mb-3">
+                      Ciclo de charlas: “Finanzas Sanas: Cómo conquistar tu economía”
                     </h3>
                     <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
                       Encuentros de educación financiera práctica dictados por{' '}
@@ -1872,73 +1796,10 @@ export default function App() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#0F172A] hover:text-[#0B47A8]"
+                      className="inline-flex items-center gap-1.5 font-display text-[13px] font-medium text-[#0F172A] hover:text-[#0B47A8]"
                     >
                       Consultar
                       <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                    </a>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* 03 / CANALES ACTIVOS */}
-              <ScrollReveal delay={160}>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-10 sm:py-12 items-start px-3 sm:px-5 -mx-3 sm:-mx-5">
-                  <div className="lg:col-span-3 flex flex-col gap-1.5">
-                    <span className="inline-flex items-center gap-2 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#0F172A]">
-                      <span className="text-[#D97706]">03 /</span>
-                      CANALES ACTIVOS
-                    </span>
-                    <span className="font-mono-swiss text-[11px] text-[#64748B]">
-                      Actividad semanal &amp; comunidad
-                    </span>
-                  </div>
-
-                  <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <a
-                      href="https://www.linkedin.com/company/prioritynova-consultora/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group p-6 border border-hairline bg-[#F2F0EA]/45 hover:bg-[#F2F0EA] rounded-[2px] transition-colors flex flex-col justify-between gap-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-2 font-display font-semibold text-base text-[#0F172A] group-hover:text-[#0B47A8]">
-                          <Linkedin className="w-4 h-4" />
-                          LinkedIn Oficial
-                        </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#334155] group-hover:text-[#0B47A8] arrow-shift" />
-                      </div>
-                      <div>
-                        <div className="font-mono-swiss text-xs text-[#0B47A8] mb-1">
-                          linkedin.com/company/prioritynova-consultora
-                        </div>
-                        <div className="font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#64748B]">
-                          933+ seguidores · 24 profesionales vinculados
-                        </div>
-                      </div>
-                    </a>
-
-                    <a
-                      href="https://www.instagram.com/prioritynova/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group p-6 border border-hairline bg-[#F2F0EA]/45 hover:bg-[#F2F0EA] rounded-[2px] transition-colors flex flex-col justify-between gap-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-2 font-display font-semibold text-base text-[#0F172A] group-hover:text-[#0B47A8]">
-                          <Instagram className="w-4 h-4" />
-                          Instagram Oficial
-                        </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#334155] group-hover:text-[#0B47A8] arrow-shift" />
-                      </div>
-                      <div>
-                        <div className="font-mono-swiss text-xs text-[#0B47A8] mb-1">
-                          @prioritynova
-                        </div>
-                        <div className="font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#64748B]">
-                          Educación financiera · Equipo &amp; Cultura THINK BIG
-                        </div>
-                      </div>
                     </a>
                   </div>
                 </div>
@@ -1955,23 +1816,19 @@ export default function App() {
           className="bg-[#F2F0EA] border-t border-hairline py-20 sm:py-24 lg:py-28"
         >
           <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
-            {/* Header + Minimalist Platform Filter */}
+            {/* Header + Clean Platform Filter */}
             <ScrollReveal>
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-hairline mb-12">
                 <div>
-                  <div className="font-mono-swiss text-[11px] uppercase tracking-[0.14em] text-[#334155] mb-4 flex items-center gap-2">
-                    <span className="text-[#D97706] font-medium">04B /</span>
-                    <span>FEED DE REDES SOCIALES</span>
-                  </div>
-                  <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
-                    Últimas publicaciones en{' '}
-                    <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.05em]">
-                      Instagram y LinkedIn.
-                    </span>
+                  <p className="font-display text-[13px] font-medium text-[#64748B] mb-4">
+                    Comunidad
+                  </p>
+                  <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.035em] text-[#0F172A]">
+                    Últimas publicaciones en Instagram y LinkedIn.
                   </h2>
                 </div>
 
-                {/* Swiss Hairline Filter Tabs */}
+                {/* Clean Filter Tabs */}
                 <div className="inline-flex border border-hairline bg-[#FAF9F6] rounded-[2px] p-1 self-start lg:self-auto">
                   {[
                     { id: 'all', label: `Todas (${socialPosts.length})` },
@@ -1990,7 +1847,7 @@ export default function App() {
                         key={tab.id}
                         type="button"
                         onClick={() => setSocialFilter(tab.id)}
-                        className={`px-3.5 py-2 font-mono-swiss text-[11px] uppercase tracking-[0.08em] rounded-[2px] transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 font-display text-xs font-medium rounded-[2px] transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#071A38] text-[#FAF9F6]'
                             : 'text-[#334155] hover:text-[#0F172A]'
@@ -2004,7 +1861,7 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            {/* 4-Column Swiss Hairline Feed Grid */}
+            {/* 4-Column Unobstructed Editorial Feed Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline bg-[#FAF9F6]">
               {filteredSocialPosts.map((post) => {
                 const isIg = post.platform === 'instagram';
@@ -2015,8 +1872,8 @@ export default function App() {
                     className="group border-r border-b border-hairline flex flex-col justify-between bg-[#FAF9F6] hover:bg-white transition-colors cursor-pointer"
                   >
                     <div>
-                      {/* Post Media */}
-                      <div className="relative aspect-[4/4] overflow-hidden bg-[#EAE7DF] border-b border-hairline">
+                      {/* Clean Unobstructed Post Media */}
+                      <div className="relative aspect-square overflow-hidden bg-[#EAE7DF] border-b border-hairline">
                         <img
                           src={getAssetPath(post.image)}
                           alt={post.title}
@@ -2024,22 +1881,14 @@ export default function App() {
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                           style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
                         />
-                        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF9F6]/92 backdrop-blur-sm border border-hairline rounded-[2px] font-mono-swiss text-[10px] uppercase tracking-[0.1em] text-[#0F172A]">
-                          {isIg ? (
-                            <Instagram className="w-3 h-3 text-[#0B47A8]" />
-                          ) : (
-                            <Linkedin className="w-3 h-3 text-[#0B47A8]" />
-                          )}
-                          {isIg ? 'Instagram' : 'LinkedIn'}
-                        </div>
                       </div>
 
                       {/* Post Body */}
                       <div className="p-5">
-                        <div className="font-mono-swiss text-[10px] uppercase tracking-[0.12em] text-[#64748B] mb-2">
+                        <div className="text-xs text-[#64748B] mb-2">
                           {post.category}
                         </div>
-                        <h3 className="font-display font-semibold text-[16.5px] leading-[1.3] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#0B47A8] transition-colors mb-2.5">
+                        <h3 className="font-display font-medium text-[16.5px] leading-[1.32] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#0B47A8] transition-colors mb-2.5">
                           {post.title}
                         </h3>
                         <p className="text-[13.5px] leading-[1.6] text-[#334155] line-clamp-3">
@@ -2049,8 +1898,15 @@ export default function App() {
                     </div>
 
                     {/* Card Footer */}
-                    <div className="px-5 py-3.5 border-t border-hairline flex items-center justify-between text-[11px] font-mono-swiss text-[#64748B]">
-                      <span className="truncate">{post.handle}</span>
+                    <div className="px-5 py-3.5 border-t border-hairline flex items-center justify-between text-xs text-[#64748B]">
+                      <span className="inline-flex items-center gap-1.5 truncate">
+                        {isIg ? (
+                          <Instagram className="w-3.5 h-3.5 text-[#0B47A8] shrink-0" />
+                        ) : (
+                          <Linkedin className="w-3.5 h-3.5 text-[#0B47A8] shrink-0" />
+                        )}
+                        <span className="truncate">{post.handle}</span>
+                      </span>
                       <span className="inline-flex items-center gap-1 text-[#0F172A] group-hover:text-[#0B47A8] shrink-0">
                         Ver
                         <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
@@ -2066,25 +1922,25 @@ export default function App() {
               <p className="text-xs sm:text-[13px] text-[#64748B]">
                 Seguí nuestras publicaciones semanales sobre planificación financiera, retiro y vida en equipo.
               </p>
-              <div className="flex flex-wrap items-center gap-5">
+              <div className="flex flex-wrap items-center gap-6">
                 <a
                   href="https://www.instagram.com/prioritynova/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold text-[#0F172A] hover:text-[#0B47A8] transition-colors"
+                  className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-medium text-[#0F172A] hover:text-[#0B47A8] transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
-                  Ver todo en @prioritynova
+                  @prioritynova
                   <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
                 </a>
                 <a
                   href="https://www.linkedin.com/company/prioritynova-consultora/posts/?feedView=all"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold text-[#0F172A] hover:text-[#0B47A8] transition-colors"
+                  className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-medium text-[#0F172A] hover:text-[#0B47A8] transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
-                  Ver feed en LinkedIn
+                  LinkedIn oficial
                   <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
                 </a>
               </div>
@@ -2093,40 +1949,23 @@ export default function App() {
         </section>
 
         {/* =====================================================================
-            8. RECLUTAMIENTO B2B — ACADEMIA DE PLANIFICADORES FINANCIEROS
-               Deep Navy (#071A38) Band with 1px Bottom-Border Minimalist Inputs
+            8. ACADEMIA DE PLANIFICADORES FINANCIEROS
         ===================================================================== */}
         <section
           id="reclutamiento"
-          className="relative bg-[#071A38] text-[#FAF9F6] py-20 sm:py-28 lg:py-32 overflow-hidden"
+          className="relative bg-[#071A38] text-[#FAF9F6] py-20 sm:py-28 lg:py-32"
         >
-          {/* Subtle Architectural Watermark */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute -bottom-10 -right-8 font-display font-extrabold text-[110px] sm:text-[190px] lg:text-[260px] leading-none tracking-[-0.05em] text-white/[0.025] whitespace-nowrap"
-          >
-            THINK BIG
-          </div>
-
-          <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               {/* Left 6 Columns: Value Proposition */}
               <div className="lg:col-span-6">
                 <ScrollReveal>
-                  <div className="flex flex-wrap items-center gap-3 font-mono-swiss text-[11px] uppercase tracking-[0.13em] text-[#FAF9F6]/75 mb-6">
-                    <span className="text-[#D97706] font-medium">05 /</span>
-                    <span>ACADEMIA DE PLANIFICADORES FINANCIEROS</span>
-                    <span className="inline-flex items-center gap-1.5 text-[10.5px] text-[#10B981]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] dot-active-pulse" />
-                      BÚSQUEDA ACTIVA
-                    </span>
-                  </div>
+                  <p className="font-display text-[13px] font-medium text-[#93C5FD] mb-4">
+                    Academia de Planificadores Financieros
+                  </p>
 
-                  <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[46px] leading-[1.06] tracking-[-0.03em] text-[#FAF9F6] mb-6">
-                    Desarrollate como Planificador Financiero en{' '}
-                    <span className="font-serif-editorial text-[#93C5FD] font-normal text-[1.05em]">
-                      Priority Nova.
-                    </span>
+                  <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[44px] leading-[1.06] tracking-[-0.035em] text-[#FAF9F6] mb-6">
+                    Desarrollate como Planificador Financiero en Priority Nova.
                   </h2>
 
                   <p className="text-sm sm:text-[16px] text-[#FAF9F6]/78 leading-[1.72] max-w-lg mb-10">
@@ -2135,37 +1974,29 @@ export default function App() {
                     directa de los socios y respaldo institucional real.
                   </p>
 
-                  {/* 3 Hairline-Separated Career Pillars */}
+                  {/* 3 Clean Hairline-Separated Career Pillars */}
                   <div className="border-t border-hairline-dark divide-y divide-white/14">
                     {[
                       {
-                        idx: '01 /',
                         title: 'Capacitación continua desde el primer día',
                         desc: 'Programa estructurado en educación financiera, planificación patrimonial y metodología de venta consultiva.',
                       },
                       {
-                        idx: '02 /',
                         title: 'Carrera independiente con respaldo institucional',
                         desc: 'Construí tu propia cartera con autonomía horaria, oficinas en CABA y convenios directos con aseguradoras líderes.',
                       },
                       {
-                        idx: '03 /',
                         title: 'Acompañamiento directo de los socios',
                         desc: 'Mentoría cercana junto a Helena Davonis, Gustavo Luszczuk y Sergio Navarro dentro de una comunidad de más de 24 asesores.',
                       },
                     ].map((pillar) => (
-                      <div key={pillar.idx} className="py-5 flex items-start gap-4">
-                        <span className="font-mono-swiss text-xs text-[#D97706] mt-1 shrink-0">
-                          {pillar.idx}
-                        </span>
-                        <div>
-                          <h3 className="font-display font-medium text-base text-[#FAF9F6] mb-1">
-                            {pillar.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-[#FAF9F6]/68 leading-relaxed">
-                            {pillar.desc}
-                          </p>
-                        </div>
+                      <div key={pillar.title} className="py-5">
+                        <h3 className="font-display font-medium text-base text-[#FAF9F6] mb-1.5">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#FAF9F6]/68 leading-relaxed">
+                          {pillar.desc}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -2387,15 +2218,15 @@ export default function App() {
 
               <div className="space-y-1.5 text-xs text-[#FAF9F6]/70">
                 <div>Av. Roque Sáenz Peña 1119, Ciudad Autónoma de Buenos Aires, Argentina</div>
-                <div className="font-mono-swiss text-[10.5px] text-[#FAF9F6]/45">
-                  34°36&apos;14&quot;S · 58°22&apos;54&quot;W · LUN A VIE 09:00–18:30
+                <div className="text-[#FAF9F6]/45">
+                  Lunes a Viernes de 9:00 a 18:30 hs · Diagonal Norte, CABA
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-2">
-              <h4 className="font-mono-swiss text-[10.5px] uppercase tracking-[0.14em] text-[#FAF9F6]/45 mb-4">
-                NAVEGACIÓN
+              <h4 className="font-display text-xs font-medium text-[#FAF9F6]/50 mb-4">
+                Navegación
               </h4>
               <ul className="space-y-2.5 text-sm text-[#FAF9F6]/80">
                 <li>
@@ -2419,6 +2250,11 @@ export default function App() {
                   </a>
                 </li>
                 <li>
+                  <a href="#redes" className="hover:text-white transition-colors">
+                    Redes
+                  </a>
+                </li>
+                <li>
                   <a href="#reclutamiento" className="hover:text-white transition-colors">
                     Sumate al Equipo
                   </a>
@@ -2427,10 +2263,10 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-3">
-              <h4 className="font-mono-swiss text-[10.5px] uppercase tracking-[0.14em] text-[#FAF9F6]/45 mb-4">
-                CORREOS INSTITUCIONALES
+              <h4 className="font-display text-xs font-medium text-[#FAF9F6]/50 mb-4">
+                Contacto
               </h4>
-              <ul className="space-y-2.5 font-mono-swiss text-xs text-[#FAF9F6]/80">
+              <ul className="space-y-2.5 text-sm text-[#FAF9F6]/80">
                 <li>
                   <a
                     href="mailto:contacto@prioritygroup.com.ar"
@@ -2462,8 +2298,8 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-2">
-              <h4 className="font-mono-swiss text-[10.5px] uppercase tracking-[0.14em] text-[#FAF9F6]/45 mb-4">
-                REDES OFICIALES
+              <h4 className="font-display text-xs font-medium text-[#FAF9F6]/50 mb-4">
+                Redes
               </h4>
               <ul className="space-y-2.5 text-sm text-[#FAF9F6]/80">
                 <li>
