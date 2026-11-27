@@ -10,9 +10,6 @@ import {
   Check,
   ChevronRight,
   Upload,
-  Camera,
-  Pencil,
-  RotateCcw,
   FileText,
   Plus,
   Minus,
@@ -327,82 +324,6 @@ const ScrollReveal = ({ children, className = '', delay = 0 }) => {
 };
 
 /**
- * EditableImageSlot
- * Renders a crisp production image when editMode is off.
- * When editMode is active, enables local file upload via URL.createObjectURL
- * so the presenter can showcase real client photos live.
- */
-const EditableImageSlot = ({
-  src,
-  alt,
-  editMode,
-  label,
-  onUpload,
-  imgClassName = '',
-  containerClassName = '',
-  children,
-}) => {
-  const inputRef = useRef(null);
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const objectUrl = URL.createObjectURL(file);
-      onUpload(objectUrl);
-    } catch {
-      // Safe fallback to FileReader if needed
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          onUpload(reader.result);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-    e.target.value = '';
-  };
-
-  return (
-    <div
-      className={`relative overflow-hidden ${containerClassName} ${
-        editMode ? 'cursor-pointer ring-1 ring-inset ring-[#D97706]' : ''
-      }`}
-      onClick={() => {
-        if (editMode && inputRef.current) {
-          inputRef.current.click();
-        }
-      }}
-    >
-      <img src={src} alt={alt} className={imgClassName} />
-      {children}
-
-      {editMode && (
-        <>
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            className="hidden"
-            aria-label={`Cargar foto real para ${label}`}
-          />
-          <div className="absolute inset-0 bg-[#071A38]/55 hover:bg-[#071A38]/70 transition-colors flex flex-col items-center justify-center p-4 text-center">
-            <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#FAF9F6] text-[#071A38] font-mono-swiss text-[11px] font-medium uppercase tracking-[0.1em] rounded-[2px]">
-              <Camera className="w-3.5 h-3.5 text-[#0B47A8]" />
-              Cargar foto real
-            </span>
-            <span className="mt-2 font-mono-swiss text-[10px] uppercase tracking-[0.12em] text-[#FAF9F6]/90">
-              {label}
-            </span>
-          </div>
-        </>
-      )}
-    </div>
-  );
-};
-
-/**
  * Default High-Resolution Editorial Photography
  */
 const DEFAULT_IMAGES = {
@@ -665,10 +586,8 @@ export default function App() {
   const [socialFilter, setSocialFilter] = useState('all');
   const [activePost, setActivePost] = useState(null);
 
-  // Live Edit Mode State (Off by default for pure production look)
-  const [editMode, setEditMode] = useState(false);
-  const [images, setImages] = useState(DEFAULT_IMAGES);
-  const [essenceCopy, setEssenceCopy] = useState(DEFAULT_ESSENCE_COPY);
+  const images = DEFAULT_IMAGES;
+  const essenceCopy = DEFAULT_ESSENCE_COPY;
 
   const heroGallery = [
     {
@@ -689,12 +608,11 @@ export default function App() {
   ];
 
   useEffect(() => {
-    if (editMode) return;
     const timer = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % 3);
     }, 6500);
     return () => clearInterval(timer);
-  }, [editMode]);
+  }, []);
 
   // Load dynamic social feed from /data/social-feed.json (and optional live Behold.so IG feed)
   useEffect(() => {
@@ -807,15 +725,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleImageUpload = (key, url) => {
-    setImages((prev) => ({ ...prev, [key]: url }));
-  };
-
-  const handleResetEdits = () => {
-    setImages(DEFAULT_IMAGES);
-    setEssenceCopy(DEFAULT_ESSENCE_COPY);
-  };
-
   const handleCvUpload = (e) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -882,52 +791,9 @@ export default function App() {
       <GlobalStyles />
 
       {/* =====================================================================
-          SLIM LIVE EDIT MODE TOP BAR (VISIBLE ONLY WHEN ACTIVATED)
-      ===================================================================== */}
-      {editMode && (
-        <div className="sticky top-0 z-50 bg-[#071A38] text-[#FAF9F6] border-b border-hairline-dark px-4 sm:px-8 py-2.5">
-          <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#D97706] shrink-0" />
-              <span className="font-mono-swiss uppercase tracking-[0.1em] font-medium">
-                Modo Edición Activo
-              </span>
-              <span className="text-[#FAF9F6]/70 hidden md:inline">
-                — Hacé clic en las fotos (Hero, Socios y Equipo) para cargar imágenes desde tu PC o
-                editá Misión, Visión y Arquitectura Financiera en pantalla.
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleResetEdits}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/20 hover:border-white/45 font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#FAF9F6]/85 rounded-[2px] transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" />
-                Restaurar
-              </button>
-              <button
-                type="button"
-                onClick={() => setEditMode(false)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FAF9F6] hover:bg-white text-[#071A38] font-mono-swiss text-[11px] font-medium uppercase tracking-[0.08em] rounded-[2px] transition-colors cursor-pointer"
-              >
-                <Check className="w-3 h-3" />
-                Salir de Edición
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
           1. FIXED / STICKY MINIMALIST HEADER
       ===================================================================== */}
-      <header
-        className={`sticky z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-hairline ${
-          editMode ? 'top-[44px]' : 'top-0'
-        }`}
-      >
+      <header className="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-hairline">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-[76px] flex items-center justify-between gap-4">
           {/* Left: Modernized PRIORITY nova SVG Logo */}
           <a href="#hero" aria-label="Priority Nova — Inicio" className="focus:outline-none">
@@ -1101,67 +967,53 @@ export default function App() {
 
             {/* Right Column: Edge-to-Edge Real Photography Showcase */}
             <div className="lg:col-span-6 relative min-h-[380px] sm:min-h-[480px] lg:min-h-full bg-[#071A38] border-t lg:border-t-0 lg:border-l border-hairline overflow-hidden">
-              {editMode ? (
-                <EditableImageSlot
-                  src={images.hero}
-                  alt="Equipo y oficinas corporativas de Priority Nova en Ciudad Autónoma de Buenos Aires"
-                  editMode={editMode}
-                  label="Foto Principal · Hero"
-                  onUpload={(url) => handleImageUpload('hero', url)}
-                  containerClassName="w-full h-full min-h-[380px] sm:min-h-[480px]"
-                  imgClassName="w-full h-full object-cover"
+              {heroGallery.map((slide, idx) => (
+                <img
+                  key={slide.caption}
+                  src={slide.src}
+                  alt={slide.alt}
+                  className="absolute inset-0 w-full h-full object-cover transition-all duration-1000"
+                  style={{
+                    opacity: heroSlide === idx ? 1 : 0,
+                    transform: heroSlide === idx ? 'scale(1)' : 'scale(1.035)',
+                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
                 />
-              ) : (
-                <>
+              ))}
+
+              {/* Subtle Editorial Bottom Scrim */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071A38]/65 via-[#071A38]/10 to-transparent pointer-events-none" />
+
+              {/* Minimalist Magazine Caption & Slide Controls */}
+              <div className="absolute bottom-0 inset-x-0 px-6 sm:px-8 py-6 flex items-end justify-between gap-4 z-10">
+                <div className="text-[#FAF9F6]">
+                  <p className="font-display text-[13px] font-medium tracking-[-0.01em] text-[#FAF9F6]/90">
+                    {heroGallery[heroSlide].caption}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2" role="tablist" aria-label="Galería de Priority Nova">
                   {heroGallery.map((slide, idx) => (
-                    <img
+                    <button
                       key={slide.caption}
-                      src={slide.src}
-                      alt={slide.alt}
-                      className="absolute inset-0 w-full h-full object-cover transition-all duration-1000"
-                      style={{
-                        opacity: heroSlide === idx ? 1 : 0,
-                        transform: heroSlide === idx ? 'scale(1)' : 'scale(1.035)',
-                        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                      }}
-                    />
+                      type="button"
+                      role="tab"
+                      aria-selected={heroSlide === idx}
+                      aria-label={`Ver ${slide.caption}`}
+                      onClick={() => setHeroSlide(idx)}
+                      className="py-2 cursor-pointer focus:outline-none"
+                    >
+                      <span
+                        className={`block h-[2px] transition-all duration-500 ${
+                          heroSlide === idx
+                            ? 'w-8 bg-[#FAF9F6]'
+                            : 'w-4 bg-[#FAF9F6]/35 hover:bg-[#FAF9F6]/65'
+                        }`}
+                      />
+                    </button>
                   ))}
-
-                  {/* Subtle Editorial Bottom Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A38]/65 via-[#071A38]/10 to-transparent pointer-events-none" />
-
-                  {/* Minimalist Magazine Caption & Slide Controls */}
-                  <div className="absolute bottom-0 inset-x-0 px-6 sm:px-8 py-6 flex items-end justify-between gap-4 z-10">
-                    <div className="text-[#FAF9F6]">
-                      <p className="font-display text-[13px] font-medium tracking-[-0.01em] text-[#FAF9F6]/90">
-                        {heroGallery[heroSlide].caption}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2" role="tablist" aria-label="Galería de Priority Nova">
-                      {heroGallery.map((slide, idx) => (
-                        <button
-                          key={slide.caption}
-                          type="button"
-                          role="tab"
-                          aria-selected={heroSlide === idx}
-                          aria-label={`Ver ${slide.caption}`}
-                          onClick={() => setHeroSlide(idx)}
-                          className="py-2 cursor-pointer focus:outline-none"
-                        >
-                          <span
-                            className={`block h-[2px] transition-all duration-500 ${
-                              heroSlide === idx
-                                ? 'w-8 bg-[#FAF9F6]'
-                                : 'w-4 bg-[#FAF9F6]/35 hover:bg-[#FAF9F6]/65'
-                            }`}
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              )}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1375,72 +1227,18 @@ export default function App() {
               {/* Left Sticky Column (5 cols): Brand Evolution & Arquitectura Financiera Múltiple */}
               <div className="lg:col-span-5 lg:sticky lg:top-28">
                 <ScrollReveal>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <p className="font-display text-[13px] font-medium text-[#64748B]">
-                      Nuestra esencia
-                    </p>
-                    {editMode && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#D97706]/15 text-[#92400E] font-display text-[11px] font-medium rounded-[2px]">
-                        <Pencil className="w-3 h-3" />
-                        Editable
-                      </span>
-                    )}
+                  <p className="font-display text-[13px] font-medium text-[#64748B] mb-4">
+                    Nuestra esencia
+                  </p>
+
+                  <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[40px] leading-[1.08] tracking-[-0.035em] text-[#0F172A] mb-6">
+                    {essenceCopy.architectureTitle}
+                  </h2>
+
+                  <div className="space-y-4 text-sm sm:text-[15.5px] leading-[1.75] text-[#334155]">
+                    <p>{essenceCopy.architectureBody1}</p>
+                    <p>{essenceCopy.architectureBody2}</p>
                   </div>
-
-                  {editMode ? (
-                    <div className="space-y-4">
-                      <div>
-                        <label className="block font-mono-swiss text-[10px] uppercase tracking-[0.1em] text-[#64748B] mb-1">
-                          Título Arquitectura Financiera Múltiple
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={essenceCopy.architectureTitle}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, architectureTitle: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] font-display font-semibold text-xl tracking-[-0.03em] text-[#0F172A] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-mono-swiss text-[10px] uppercase tracking-[0.1em] text-[#64748B] mb-1">
-                          Párrafo 1 (Transición Priority Group → Priority Nova)
-                        </label>
-                        <textarea
-                          rows={4}
-                          value={essenceCopy.architectureBody1}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, architectureBody1: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] text-sm leading-relaxed text-[#334155] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-mono-swiss text-[10px] uppercase tracking-[0.1em] text-[#64748B] mb-1">
-                          Párrafo 2 (Filosofía consultiva)
-                        </label>
-                        <textarea
-                          rows={4}
-                          value={essenceCopy.architectureBody2}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, architectureBody2: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] text-sm leading-relaxed text-[#334155] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      <h2 className="font-display font-medium text-3xl sm:text-4xl lg:text-[40px] leading-[1.08] tracking-[-0.035em] text-[#0F172A] mb-6">
-                        {essenceCopy.architectureTitle}
-                      </h2>
-
-                      <div className="space-y-4 text-sm sm:text-[15.5px] leading-[1.75] text-[#334155]">
-                        <p>{essenceCopy.architectureBody1}</p>
-                        <p>{essenceCopy.architectureBody2}</p>
-                      </div>
-                    </>
-                  )}
                 </ScrollReveal>
               </div>
 
@@ -1452,36 +1250,12 @@ export default function App() {
                     <p className="font-display text-[13px] font-medium text-[#0B47A8] mb-3">
                       Misión
                     </p>
-
-                    {editMode ? (
-                      <div className="space-y-3">
-                        <input
-                          type="text"
-                          value={essenceCopy.missionTitle}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, missionTitle: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] font-display font-semibold text-2xl tracking-[-0.03em] text-[#0F172A] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                        <textarea
-                          rows={5}
-                          value={essenceCopy.missionText}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, missionText: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] text-[15.5px] leading-[1.75] text-[#334155] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                      </div>
-                    ) : (
-                      <>
-                        <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-[32px] leading-[1.15] tracking-[-0.03em] text-[#0F172A] mb-5">
-                          “{essenceCopy.missionTitle}”
-                        </h3>
-                        <p className="text-base sm:text-[16.5px] leading-[1.75] text-[#334155]">
-                          {essenceCopy.missionText}
-                        </p>
-                      </>
-                    )}
+                    <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-[32px] leading-[1.15] tracking-[-0.03em] text-[#0F172A] mb-5">
+                      “{essenceCopy.missionTitle}”
+                    </h3>
+                    <p className="text-base sm:text-[16.5px] leading-[1.75] text-[#334155]">
+                      {essenceCopy.missionText}
+                    </p>
                   </article>
                 </ScrollReveal>
 
@@ -1491,36 +1265,12 @@ export default function App() {
                     <p className="font-display text-[13px] font-medium text-[#0B47A8] mb-3">
                       Visión
                     </p>
-
-                    {editMode ? (
-                      <div className="space-y-3">
-                        <input
-                          type="text"
-                          value={essenceCopy.visionTitle}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, visionTitle: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] font-display font-semibold text-2xl tracking-[-0.03em] text-[#0F172A] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                        <textarea
-                          rows={5}
-                          value={essenceCopy.visionText}
-                          onChange={(e) =>
-                            setEssenceCopy({ ...essenceCopy, visionText: e.target.value })
-                          }
-                          className="w-full p-3 bg-[#FAF9F6] border border-[#D97706]/70 rounded-[2px] text-[15.5px] leading-[1.75] text-[#334155] focus:outline-none focus:border-[#0B47A8]"
-                        />
-                      </div>
-                    ) : (
-                      <>
-                        <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-[32px] leading-[1.15] tracking-[-0.03em] text-[#0F172A] mb-5">
-                          “{essenceCopy.visionTitle}”
-                        </h3>
-                        <p className="text-base sm:text-[16.5px] leading-[1.75] text-[#334155]">
-                          {essenceCopy.visionText}
-                        </p>
-                      </>
-                    )}
+                    <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-[32px] leading-[1.15] tracking-[-0.03em] text-[#0F172A] mb-5">
+                      “{essenceCopy.visionTitle}”
+                    </h3>
+                    <p className="text-base sm:text-[16.5px] leading-[1.75] text-[#334155]">
+                      {essenceCopy.visionText}
+                    </p>
                   </article>
                 </ScrollReveal>
 
@@ -1586,15 +1336,11 @@ export default function App() {
                 <ScrollReveal key={founder.key} delay={idx * 90}>
                   <article className="group h-full flex flex-col justify-between md:border-r border-b border-hairline py-8 md:p-7 first:pt-2 md:first:pt-7">
                     <div>
-                      <div className="rounded-[2px] overflow-hidden bg-[#EAE7DF] mb-6">
-                        <EditableImageSlot
+                      <div className="rounded-[2px] overflow-hidden bg-[#EAE7DF] mb-6 aspect-[3/4]">
+                        <img
                           src={images[founder.key]}
                           alt={`${founder.name} — ${founder.role}`}
-                          editMode={editMode}
-                          label={founder.name}
-                          onUpload={(url) => handleImageUpload(founder.key, url)}
-                          containerClassName="aspect-[3/4]"
-                          imgClassName="w-full h-full object-cover object-top founder-portrait"
+                          className="w-full h-full object-cover object-top founder-portrait"
                         />
                       </div>
 
@@ -1648,15 +1394,11 @@ export default function App() {
             {/* Clean Horizontal Team Banner */}
             <ScrollReveal>
               <div className="border border-hairline rounded-[2px] bg-[#F2F0EA] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <EditableImageSlot
+                <div className="lg:col-span-7 relative overflow-hidden min-h-[290px] sm:min-h-[380px]">
+                  <img
                     src={images.team}
                     alt="Equipo de asesores de Priority Nova en oficinas de CABA frente al mural THINK BIG"
-                    editMode={editMode}
-                    label="Equipo de Asesores · Cultura THINK BIG"
-                    onUpload={(url) => handleImageUpload('team', url)}
-                    containerClassName="h-full min-h-[290px] sm:min-h-[380px]"
-                    imgClassName="w-full h-full object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
 
@@ -2336,38 +2078,18 @@ export default function App() {
             </div>
           </div>
 
-          {/* Bottom Regulatory Strip + Discreet Edit Mode Toggle */}
+          {/* Bottom Regulatory Strip */}
           <div className="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-            <div className="space-y-1 font-mono-swiss text-[11px] text-[#FAF9F6]/45">
+            <div className="space-y-1 text-xs text-[#FAF9F6]/45">
               <div>
                 © {new Date().getFullYear()} Priority Nova · Evolución de Priority Group. Todos los
                 derechos reservados.
               </div>
-              <div className="text-[10.5px]">
+              <div className="text-[11px]">
                 Productores Asesores de Seguros · Superintendencia de Seguros de la Nación (SSN ·
                 República Argentina)
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setEditMode((prev) => !prev);
-                if (!editMode) {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[2px] border font-mono-swiss text-[11px] tracking-[0.02em] transition-colors cursor-pointer ${
-                editMode
-                  ? 'border-[#D97706] bg-[#D97706]/15 text-[#FAF9F6]'
-                  : 'border-white/15 hover:border-white/35 text-[#FAF9F6]/55 hover:text-[#FAF9F6]/90'
-              }`}
-            >
-              <Pencil className="w-3 h-3" />
-              {editMode
-                ? 'Salir de Modo Edición'
-                : 'Modo Edición (Cargar fotos reales y textos)'}
-            </button>
           </div>
         </div>
       </footer>
