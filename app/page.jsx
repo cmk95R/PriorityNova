@@ -1953,9 +1953,17 @@ export default function App() {
         ===================================================================== */}
         <section
           id="reclutamiento"
-          className="relative bg-[#071A38] text-[#FAF9F6] py-20 sm:py-28 lg:py-32"
+          className="relative bg-[#071A38] text-[#FAF9F6] py-20 sm:py-28 lg:py-32 overflow-hidden"
         >
-          <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+          {/* Semi-transparent THINK BIG Background Text */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -bottom-8 -right-6 font-display font-extrabold text-[110px] sm:text-[190px] lg:text-[260px] leading-none tracking-[-0.05em] text-white/[0.045] whitespace-nowrap"
+          >
+            THINK BIG
+          </div>
+
+          <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               {/* Left 6 Columns: Value Proposition */}
               <div className="lg:col-span-6">
