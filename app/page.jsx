@@ -462,9 +462,7 @@ const SOLUTIONS = [
   {
     id: 'retiro',
     index: '01 /',
-    title: 'Planes de Retiro y Construcción de Capital',
-    modalGoal: 'Retiro y Construcción de Capital',
-    summary:
+    title: 'Planes de Retiro y Construcción de Capital',    summary:
       'Ahorro inteligente en moneda dura, jubilación privada, formación y transmisión del patrimonio a la siguiente generación.',
     details: [
       'Planes de capitalización a mediano y largo plazo en dólares con el respaldo internacional de Zurich y SMG Life.',
@@ -479,9 +477,7 @@ const SOLUTIONS = [
   {
     id: 'proteccion',
     index: '02 /',
-    title: 'Protección Familiar y Continuidad',
-    modalGoal: 'Protección Familiar',
-    summary:
+    title: 'Protección Familiar y Continuidad',    summary:
       'Resguardo económico frente a imprevistos con pólizas internacionales pensadas para la tranquilidad de tu familia.',
     details: [
       'Coberturas de vida y resguardo de ingresos ante eventualidades graves, garantizando la estabilidad cotidiana del hogar.',
@@ -496,9 +492,7 @@ const SOLUTIONS = [
   {
     id: 'patrimoniales',
     index: '03 /',
-    title: 'Seguros Patrimoniales y Empresas',
-    modalGoal: 'Seguros Patrimoniales / Empresas',
-    summary:
+    title: 'Seguros Patrimoniales y Empresas',    summary:
       'Hogar, automotores, caución, accidentes personales y ART bajo análisis consultivo de riesgos, nunca eligiendo solo por precio.',
     details: [
       'Auditoría técnica comparativa entre Allianz, Sancor Seguros, Federación Patronal y SURA para eliminar vacíos de cobertura.',
@@ -543,322 +537,12 @@ const FOUNDERS = [
 ];
 
 /**
- * Interactive 2-Step "Agendá tu Diagnóstico Sin Cargo" Modal
- */
-const DiagnosticModal = ({ isOpen, onClose, initialGoal = '' }) => {
-  const [step, setStep] = useState(1);
-  const [selectedGoal, setSelectedGoal] = useState(
-    initialGoal || 'Retiro y Construcción de Capital'
-  );
-  const [formData, setFormData] = useState({
-    name: '',
-    whatsapp: '',
-    email: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  useEffect(() => {
-    if (isOpen) {
-      if (initialGoal) {
-        setSelectedGoal(initialGoal);
-        setStep(2);
-      } else {
-        setStep(1);
-      }
-      setSubmitted(false);
-      setErrorMsg('');
-    }
-  }, [isOpen, initialGoal]);
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  const focusOptions = [
-    {
-      label: 'Retiro y Construcción de Capital',
-      desc: 'Ahorro en moneda dura, jubilación privada y transmisión patrimonial.',
-    },
-    {
-      label: 'Protección Familiar',
-      desc: 'Seguros de vida internacionales y continuidad económica del hogar.',
-    },
-    {
-      label: 'Seguros Patrimoniales / Empresas',
-      desc: 'Hogar, automotor, caución, accidentes personales y ART.',
-    },
-    {
-      label: 'Desarrollo de Carrera en Priority Nova',
-      desc: 'Sumate a nuestra Academia de Planificadores Financieros.',
-    },
-  ];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.whatsapp.trim() || !formData.email.trim()) {
-      setErrorMsg('Completá tu nombre, WhatsApp y correo electrónico para continuar.');
-      return;
-    }
-    setErrorMsg('');
-    setSubmitted(true);
-  };
-
-  const whatsappSummaryUrl = `https://wa.me/5491121526450?text=${encodeURIComponent(
-    `Hola Priority Nova, soy ${formData.name}. Solicité un diagnóstico sin cargo con foco en: ${selectedGoal}. Mi correo es ${formData.email} y mi WhatsApp ${formData.whatsapp}.`
-  )}`;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="diagnostic-modal-heading"
-    >
-      <div
-        className="absolute inset-0 bg-[#071A38]/75 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      />
-
-      <div className="relative w-full max-w-xl bg-[#FAF9F6] border border-hairline rounded-[2px] overflow-hidden">
-        {/* Top Swiss Bar */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#F2F0EA] border-b border-hairline">
-          <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
-            <span className="font-mono-swiss text-[11px] uppercase tracking-[0.12em] text-[#334155]">
-              {submitted
-                ? 'SOLICITUD CONFIRMADA · PRIORITY NOVA'
-                : `DIAGNÓSTICO SIN CARGO · PASO 0${step} / 02`}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Cerrar ventana"
-            className="p-1.5 text-[#334155] hover:text-[#0F172A] transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Hairline Progress Indicator */}
-        {!submitted && (
-          <div className="w-full h-[2px] bg-[#0F172A]/10">
-            <div
-              className="h-full bg-[#0B47A8] transition-all duration-500"
-              style={{ width: step === 1 ? '50%' : '100%' }}
-            />
-          </div>
-        )}
-
-        <div className="p-6 sm:p-8">
-          {submitted ? (
-            <div className="py-2">
-              <div className="inline-flex items-center justify-center w-9 h-9 rounded-[2px] border border-[#0B47A8]/30 bg-[#0B47A8]/[0.05] text-[#0B47A8] mb-5">
-                <Check className="w-4 h-4" />
-              </div>
-
-              <h3
-                id="diagnostic-modal-heading"
-                className="font-display font-semibold text-2xl sm:text-[28px] tracking-[-0.03em] text-[#0F172A] mb-3"
-              >
-                Tu consulta fue registrada,{' '}
-                <span className="font-serif-editorial text-[#0B47A8] font-normal text-[1.06em]">
-                  {formData.name.split(' ')[0]}.
-                </span>
-              </h3>
-
-              <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed mb-6">
-                Un planificador de <strong>Priority Nova</strong> se comunicará con vos a la
-                brevedad para coordinar tu entrevista sin cargo sobre{' '}
-                <strong>{selectedGoal}</strong>. También podés iniciar la conversación ahora mismo
-                con el resumen precargado.
-              </p>
-
-              <div className="p-4 bg-[#F2F0EA] border border-hairline rounded-[2px] mb-6 space-y-1 font-mono-swiss text-[11.5px] text-[#334155]">
-                <div>FOCO: {selectedGoal}</div>
-                <div>CONTACTO: {formData.whatsapp} · {formData.email}</div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-hairline">
-                <a
-                  href={whatsappSummaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2.5 px-5 py-3.5 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-sm font-medium rounded-[2px] transition-colors"
-                >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  Continuar por WhatsApp
-                  <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                </a>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="inline-flex items-center justify-center px-5 py-3.5 border border-hairline hover:border-[#0F172A]/40 text-[#0F172A] font-display text-sm font-medium rounded-[2px] transition-colors cursor-pointer"
-                >
-                  Volver al sitio
-                </button>
-              </div>
-            </div>
-          ) : step === 1 ? (
-            <div>
-              <h3
-                id="diagnostic-modal-heading"
-                className="font-display font-semibold text-2xl sm:text-[26px] tracking-[-0.03em] text-[#0F172A] mb-2"
-              >
-                Elegí el foco de tu consulta
-              </h3>
-              <p className="text-sm text-[#334155] mb-6">
-                Asignaremos tu diagnóstico sin cargo al especialista correspondiente de nuestra red.
-              </p>
-
-              <div className="divide-y divide-[#0F172A]/10 border-y border-hairline mb-6">
-                {focusOptions.map((option, idx) => {
-                  const active = selectedGoal === option.label;
-                  return (
-                    <button
-                      key={option.label}
-                      type="button"
-                      onClick={() => setSelectedGoal(option.label)}
-                      className={`w-full text-left py-4 px-3 transition-colors flex items-center justify-between gap-4 cursor-pointer ${
-                        active ? 'bg-[#F2F0EA]' : 'hover:bg-[#F2F0EA]/50'
-                      }`}
-                    >
-                      <div className="flex items-start gap-3.5">
-                        <span
-                          className={`font-mono-swiss text-xs mt-0.5 shrink-0 ${
-                            active ? 'text-[#D97706] font-medium' : 'text-[#64748B]'
-                          }`}
-                        >
-                          0{idx + 1} /
-                        </span>
-                        <div>
-                          <div className="font-display font-semibold text-sm text-[#0F172A]">
-                            {option.label}
-                          </div>
-                          <div className="text-xs text-[#334155] mt-0.5">{option.desc}</div>
-                        </div>
-                      </div>
-                      <ChevronRight
-                        className={`w-4 h-4 shrink-0 transition-transform ${
-                          active ? 'text-[#0B47A8] translate-x-0.5' : 'text-[#64748B]'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-sm font-medium rounded-[2px] transition-colors cursor-pointer"
-                >
-                  Continuar al paso 02
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate>
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="inline-flex items-center gap-1.5 font-mono-swiss text-[11px] uppercase tracking-[0.1em] text-[#334155] hover:text-[#0F172A] mb-4 cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                Cambiar foco ({selectedGoal})
-              </button>
-
-              <h3
-                id="diagnostic-modal-heading"
-                className="font-display font-semibold text-2xl tracking-[-0.03em] text-[#0F172A] mb-2"
-              >
-                Completá tus datos de contacto
-              </h3>
-              <p className="text-sm text-[#334155] mb-6">
-                Entrevista confidencial online o presencial en Av. Roque Sáenz Peña 1119, CABA.
-              </p>
-
-              <div className="space-y-4 mb-6">
-                <div>
-                  <label className="block font-mono-swiss text-[11px] uppercase tracking-[0.1em] text-[#334155] mb-1.5">
-                    Nombre y apellido *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Ej. Martín Salgado"
-                    className="w-full px-3.5 py-3 bg-white border border-hairline rounded-[2px] text-sm text-[#0F172A] placeholder:text-[#64748B]/60 focus:outline-none focus:border-[#0B47A8] transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-mono-swiss text-[11px] uppercase tracking-[0.1em] text-[#334155] mb-1.5">
-                    WhatsApp *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={formData.whatsapp}
-                    onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                    placeholder="Ej. +54 9 11 5555-0192"
-                    className="w-full px-3.5 py-3 bg-white border border-hairline rounded-[2px] text-sm text-[#0F172A] placeholder:text-[#64748B]/60 focus:outline-none focus:border-[#0B47A8] transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-mono-swiss text-[11px] uppercase tracking-[0.1em] text-[#334155] mb-1.5">
-                    Correo electrónico *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="nombre@correo.com"
-                    className="w-full px-3.5 py-3 bg-white border border-hairline rounded-[2px] text-sm text-[#0F172A] placeholder:text-[#64748B]/60 focus:outline-none focus:border-[#0B47A8] transition-colors"
-                  />
-                </div>
-              </div>
-
-              {errorMsg && (
-                <p className="text-xs text-[#B91C1C] font-medium mb-4">{errorMsg}</p>
-              )}
-
-              <button
-                type="submit"
-                className="group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-sm font-medium rounded-[2px] transition-colors cursor-pointer"
-              >
-                Solicitar diagnóstico sin cargo
-                <ArrowUpRight className="w-4 h-4 arrow-shift" />
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-/**
  * Main Application Component — Priority Nova Editorial Home
  */
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSolutionIdx, setActiveSolutionIdx] = useState(0);
   const [heroSlide, setHeroSlide] = useState(0);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalInitialGoal, setModalInitialGoal] = useState('');
 
   // Live Edit Mode State (Off by default for pure production look)
   const [editMode, setEditMode] = useState(false);
@@ -937,12 +621,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const openModalWithGoal = (goal = '') => {
-    setModalInitialGoal(goal);
-    setModalOpen(true);
-    setMobileMenuOpen(false);
-  };
-
   const handleImageUpload = (key, url) => {
     setImages((prev) => ({ ...prev, [key]: url }));
   };
@@ -982,9 +660,9 @@ export default function App() {
       case 'soluciones':
         return {
           title: 'Consultar por planes',
-          subLabel: 'Diagnóstico patrimonial y retiro',
+          subLabel: 'Retiro, vida y patrimoniales',
           message:
-            'Hola Priority Nova, estaba viendo sus soluciones de retiro, protección familiar y seguros patrimoniales y quisiera solicitar un diagnóstico sin cargo.',
+            'Hola Priority Nova, estaba viendo sus soluciones de retiro, protección familiar y seguros patrimoniales y quisiera recibir asesoramiento.',
         };
       case 'prensa':
         return {
@@ -996,9 +674,9 @@ export default function App() {
       default:
         return {
           title: 'Hablar con un asesor',
-          subLabel: 'Diagnóstico sin cargo',
+          subLabel: 'Atención personalizada',
           message:
-            'Hola Priority Nova, quisiera solicitar una entrevista personalizada de diagnóstico financiero sin cargo.',
+            'Hola Priority Nova, quisiera conversar con un asesor sobre planificación financiera.',
         };
     }
   };
@@ -1101,14 +779,15 @@ export default function App() {
               Sumate al Equipo
             </a>
 
-            <button
-              type="button"
-              onClick={() => openModalWithGoal('')}
-              className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-[13px] font-medium rounded-[2px] transition-colors cursor-pointer"
+            <a
+              href={waHeroUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-[13px] font-medium rounded-[2px] transition-colors"
             >
-              Agendá tu Diagnóstico
+              Hablar con un Asesor
               <ArrowUpRight className="w-3.5 h-3.5 arrow-shift" />
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -1152,19 +831,12 @@ export default function App() {
             </nav>
 
             <div className="pt-2 flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() => openModalWithGoal('')}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#0B47A8] text-[#FAF9F6] font-display text-sm font-medium rounded-[2px]"
-              >
-                Agendá tu Diagnóstico Sin Cargo
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
               <a
                 href={waHeroUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-hairline text-[#0F172A] font-display text-sm font-medium rounded-[2px]"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#0B47A8] text-[#FAF9F6] font-display text-sm font-medium rounded-[2px]"
               >
                 Hablar con un Asesor
                 <ArrowUpRight className="w-4 h-4" />
@@ -1218,22 +890,21 @@ export default function App() {
                 </p>
 
                 <div className="hero-fade flex flex-wrap items-center gap-x-7 gap-y-4">
-                  <button
-                    type="button"
-                    onClick={() => openModalWithGoal('')}
-                    className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#071A38] hover:bg-[#0B47A8] text-[#FAF9F6] font-display text-[14px] font-medium rounded-[2px] transition-colors duration-300 cursor-pointer"
-                  >
-                    Agendá tu diagnóstico
-                    <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                  </button>
-
                   <a
                     href={waHeroUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#071A38] hover:bg-[#0B47A8] text-[#FAF9F6] font-display text-[14px] font-medium rounded-[2px] transition-colors duration-300"
+                  >
+                    Hablar con un asesor
+                    <ArrowUpRight className="w-4 h-4 arrow-shift" />
+                  </a>
+
+                  <a
+                    href="#soluciones"
                     className="editorial-underline font-display text-[14px] font-medium text-[#0F172A] hover:text-[#0B47A8] transition-colors py-1"
                   >
-                    Hablar por WhatsApp
+                    Conocé nuestras soluciones
                   </a>
                 </div>
               </div>
@@ -1497,17 +1168,18 @@ export default function App() {
                               </ul>
 
                               <div className="flex flex-wrap items-center gap-5">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    openModalWithGoal(sol.modalGoal);
-                                  }}
-                                  className="group inline-flex items-center gap-2 px-5 py-3 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-[13px] font-medium rounded-[2px] transition-colors cursor-pointer"
+                                <a
+                                  href={`https://wa.me/5491121526450?text=${encodeURIComponent(
+                                    `Hola Priority Nova, quisiera consultar por ${sol.title}.`
+                                  )}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="group inline-flex items-center gap-2 px-5 py-3 bg-[#0B47A8] hover:bg-[#083682] text-[#FAF9F6] font-display text-[13px] font-medium rounded-[2px] transition-colors"
                                 >
-                                  Solicitar diagnóstico para esta área
+                                  Consultar por esta área
                                   <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                                </button>
+                                </a>
 
                                 {sol.directEmail && (
                                   <a
@@ -1878,14 +1550,15 @@ export default function App() {
                   </div>
 
                   <div className="pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
-                    <button
-                      type="button"
-                      onClick={() => openModalWithGoal('')}
-                      className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold text-[#0B47A8] hover:text-[#083682] cursor-pointer"
+                    <a
+                      href={waHeroUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 font-display text-xs sm:text-[13px] font-semibold text-[#0B47A8] hover:text-[#083682]"
                     >
                       Conocé a tu próximo planificador
                       <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                    </button>
+                    </a>
 
                     <a
                       href="#reclutamiento"
@@ -2001,14 +1674,17 @@ export default function App() {
                   </div>
 
                   <div className="lg:col-span-2 flex lg:justify-end items-center">
-                    <button
-                      type="button"
-                      onClick={() => openModalWithGoal('Retiro y Construcción de Capital')}
-                      className="inline-flex items-center gap-1.5 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#0F172A] hover:text-[#0B47A8] cursor-pointer"
+                    <a
+                      href={`https://wa.me/5491121526450?text=${encodeURIComponent(
+                        'Hola Priority Nova, vi sus charlas de educación financiera en el CPACF y quisiera hacer una consulta.'
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono-swiss text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#0F172A] hover:text-[#0B47A8]"
                     >
                       Consultar
                       <ArrowUpRight className="w-4 h-4 arrow-shift" />
-                    </button>
+                    </a>
                   </div>
                 </div>
               </ScrollReveal>
@@ -2435,14 +2111,15 @@ export default function App() {
                   </a>
                 </li>
                 <li className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => openModalWithGoal('')}
-                    className="inline-flex items-center gap-1.5 text-[#93C5FD] hover:text-white transition-colors cursor-pointer"
+                  <a
+                    href={waHeroUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#93C5FD] hover:text-white transition-colors"
                   >
-                    Agendar diagnóstico sin cargo
+                    Hablar con un asesor
                     <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -2548,15 +2225,6 @@ export default function App() {
           <ArrowUpRight className="w-3.5 h-3.5 text-[#FAF9F6]/65 group-hover:text-white arrow-shift" />
         </a>
       </div>
-
-      {/* =====================================================================
-          11. INTERACTIVE 2-STEP DIAGNOSTIC MODAL
-      ===================================================================== */}
-      <DiagnosticModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        initialGoal={modalInitialGoal}
-      />
     </div>
   );
 }
